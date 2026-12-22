@@ -13,7 +13,7 @@ This fact makes LFAToolkit.jl an extremely flexible tool for LFA.
 
 ![](img/201_pmultigrid_spectral_radius_2_to_1_2d.png)
 
-Example plot for the symbol of p-multigrid with a Jacobi smoother for the 2D scalar diffusion problem.
+Example plot for the symbol of p-multigrid with a cubic Chebyshev smoother for the 2D scalar diffusion problem with cubic basis.
 
 ## Contents
 

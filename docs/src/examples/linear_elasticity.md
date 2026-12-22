@@ -1,8 +1,8 @@
-## Linear elasticity
+## Linear Elasticity
 
 This is an example of a p-multigrid preconditioner with Chebyshev smoothing for the 3D linear elasticity problem.
 
-### Problem formulation
+### Problem Formulation
 
 The strong form of the static balance of linear-momentum at finite strain is given by
 
@@ -50,11 +50,11 @@ and the elasticity tensor ``\bold{C}`` is given by
 \lambda = \frac{E \nu}{\left( 1 + \nu \right) \left( 1 - 2 \nu \right)} \\
 \mu = \frac{E}{2 \left( 1 + \nu \right)}
 ```
-where ``E`` is the Young's modulus and ``\nu`` is the Poisson's ratio for the materiel.
+where ``E`` is the Young's modulus and ``\nu`` is the Poisson's ratio for the material.
 
 For a full discussion of the formulation of the linear elasticity problem, see the [libCEED documentation](https://libceed.readthedocs.io/en/latest/examples/solids/).
 
-### LFAToolkit code
+### LFAToolkit Code
 
 ````@eval
 using Markdown

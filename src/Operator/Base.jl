@@ -203,7 +203,7 @@ Retrieve the dimension of an operator
 
   - dimension of the operator
 
-# Example
+# Example:
 
 ```jldoctest
 # setup
@@ -514,7 +514,7 @@ Compute or retrieve the vector of node multiplicity for the operator
 
   - vector of node multiplicity for the operator
 
-# Example
+# Example:
 
 ```jldoctest
 for dimension = 1:3

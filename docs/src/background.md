@@ -6,7 +6,7 @@ This fact makes LFAToolkit.jl an extremely flexible tool for LFA.
 
 ## Local Fourier Analysis
 
-LFA considers the local properties of the descretized system via its Fourier modes and the eigenvalues of the associated symbol matrix.
+LFA considers the local properties of the discretized system via its Fourier modes and the eigenvalues of the associated symbol matrix.
 We will describe the arbitrary degree, one dimensional scalar case and extend it to an arbitrary dimension and number of components finite element problem.
 
 First consider a scalar Toeplitz operator ``L_h`` on an infinite one dimensional uniform grid ``G_h``,
@@ -47,7 +47,7 @@ In this context, low frequencies are given by ``\theta \in T^{low} = \left[ - \p
 
 ## High Order Finite Elements
 
-Consider the specific case of a Topeliz operator representing a scalar PDE in 1D with the weak formulation given by [brown2010](@cite),
+Consider the specific case of a Topelitz operator representing a scalar PDE in 1D with the weak formulation given by [brown2010](@cite),
 
 ```math
 \int_{\Omega} v \cdot f_0 \left( u, \nabla u \right) + \nabla v : f_1 \left( u, \nabla u \right) = \int_{\Omega} f v, \forall v \in V
@@ -133,7 +133,7 @@ Therefore, the symbol matrix for a PDE with arbitrary dimension, polynomial degr
 ```
 
 where ``\odot`` represents pointwise multiplication of the elements, ``\mathbf{h}`` is the length of the element in each dimension, and ``i, j \in \left\lbrace 0, 1, \dots, n \cdot p^d \right\rbrace``.
-``Q`` is a ``p - 1 \times p`` matrix that localizes the Fourier modes on the element.
+F``Q`` is a ``p - 1 \times p`` matrix that localizes the Fourier modes on the element.
 
 ## Multigrid
 
@@ -205,7 +205,7 @@ If multiple pre or post-smoothing passes are used, we have
 where ``\nu`` is the number of smoothing passes.
 
 More sophisticated smoothers can be used, such as the Chebyshev semi-iterative method.
-For discussion of the error propegation of the Chebyshev semi-iteative method, see [gutknecht2002](@cite).
+For discussion of the error propagation of the Chebyshev semi-iterative method, see [gutknecht2002](@cite).
 User defined smoothers are supported, where the user provides ``M^{-1}`` or a function computing ``M^{-1}`` based upon ``A``, and ``\tilde{M}^{-1}_h`` and ``\tilde{S}_h`` are automatically generated and used inside the multigrid symbol matrix.
 
 ### Grid Transfer Operators
@@ -234,7 +234,7 @@ and ``\tilde{R}_{ftoc}`` is given by the analogous computation
 \tilde{R}_{ftoc} \left( \theta \right) = Q_c^T \left( \left( D_{scale} B_{ctof} \right)^T \odot \left[ e^{\imath \left( \mathbf{x}_{j, f} - \mathbf{x}_{i, c} \right) \boldsymbol{\theta} / \mathbf{h}} \right] \right) Q_f.
 ```
 
-The grid transfer operators for h-multgrid can be represented in a similar fashion by representing the fine grid as consisting of macro-elements that consist of multiple micro elements of the same polynomial degree as the coarse grid elements.
+The grid transfer operators for h-multigrid can be represented in a similar fashion by representing the fine grid as consisting of macro-elements that consist of multiple micro elements of the same polynomial degree as the coarse grid elements.
 
 ### Multigrid Error Propagation Symbol
 

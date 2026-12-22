@@ -157,7 +157,7 @@ Compute the eigenvalues and eigenvectors of the symbol matrix for a precondition
 
 # Arguments:
 
-  - `preconditioner::AbstractPreconditioner`:  preconditioner to compute symbol matries for
+  - `preconditioner::AbstractPreconditioner`:  preconditioner to compute symbol matrices for
   - `ω::Array`:                                smoothing parameter array
   - `numbersteps1d::Int`:                      number of values of θ to sample in each dimension; note: `numbersteps1d`^`dimension` symbol matrices will be computed
 
@@ -278,7 +278,7 @@ Compute the eigenvalues and eigenvectors of the symbol matrix for a multigrid pr
 
 # Arguments:
 
-  - `multigrid::Multigrid`:  preconditioner to compute symbol matries for
+  - `multigrid::Multigrid`:  preconditioner to compute symbol matrices for
   - `p::Array{Real}`:        smoothing parameter array
   - `v::Array{Int}`:         pre and post smooths iteration count array, 0 indicates no pre or post smoothing
   - `numbersteps1d::Int`:    number of values of θ to sample in each dimension; note: `numbersteps1d`^`dimension` symbol matrices will be computed

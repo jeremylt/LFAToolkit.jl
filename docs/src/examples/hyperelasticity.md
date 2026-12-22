@@ -1,8 +1,8 @@
-## Neo-Hookean hyperelasticity
+## Neo-Hookean Hyperelasticity
 
 This is an example of a p-multigrid preconditioner with Chebyshev smoothing for the 3D Neo-Hookean hyperelasticity problem.
 
-### Problem formulation
+### Problem Formulation
 
 The strong form of the static balance of linear-momentum at finite strain is given by
 
@@ -23,7 +23,7 @@ In this example, the second Piola-Kirchhoff stress tensor is given by the Neo-Ho
 
 For a full discussion of the formulation of the 3D Neo-Hookean hyperelasticity problem, see the [libCEED documentation](https://libceed.readthedocs.io/en/latest/examples/solids/).
 
-### LFAToolkit code
+### LFAToolkit Code
 
 ````@eval
 using Markdown

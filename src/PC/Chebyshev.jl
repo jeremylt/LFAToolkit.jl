@@ -12,8 +12,8 @@ The Chebyshev semi-iterative method is applied to the matrix ``D^{-1} A``, where
 
 # Arguments:
 
-  - `operator::Operator`:  finite element operator to precondition
-  - `chebyshevtype::ChebyshevType`: Chebyshev type, first, fourth, or opt. fourth kind
+  - `operator::Operator`:            finite element operator to precondition
+  - `chebyshevtype::ChebyshevType`:  Chebyshev type, first, fourth, or opt. fourth kind
 
 # Returns:
 
@@ -219,7 +219,7 @@ Set the scaling of the eigenvalue estimates for a Chebyshev preconditioner
 
 # Arguments:
 
-  - `chebyshev::Chebyshev`:                preconditioner to set eigenvalue estimate scaling
+  - `chebyshev::Chebyshev`:                 preconditioner to set eigenvalue estimate scaling
   - `eigenvaluescaling::Array{Float64,1}`:  array of 4 scaling factors to use when setting ``\\lambda_{\\text{min}}`` and ``\\lambda_{\\text{max}}`` based on eigenvalue estimates
 
 ``\\lambda_{\\text{min}}`` = a * estimated min + b * estimated max
@@ -515,9 +515,9 @@ Compute or retrieve the symbol matrix for a Chebyshev preconditioned operator
   - `ω::Array{Real}`:        smoothing parameter array [degree], [degree, ``\\lambda_{\\text{max}}``], or [degree, ``\\lambda_{\\text{min}}``, ``\\lambda_{\\text{max}}``]
   - `θ::Array{Real}`:        Fourier mode frequency array (one frequency per dimension)
 
-# Optional Arguments:
+# Keyword Arguments:
 
-  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`: optional precomputed operator symbol matrix
+  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`:  precomputed operator symbol matrix, optional
 
 # Returns:
 

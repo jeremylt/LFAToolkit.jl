@@ -924,8 +924,13 @@ end
 
 """
 ```julia
-computesymbolsinjection(bddc)
+computesymbolsinjection(bddc, θ)
 ```
+
+# Arguments:
+
+  - `bddc`:  BDDC preconditioner object
+  - `θ`:     Fourier mode frequency array (one frequency per dimension)
 
 Compute or retrieve the injection operator for the BDDC symbol matrix
 
@@ -1069,9 +1074,9 @@ Compute the symbol matrix for a BDDC preconditioned operator
   - `ω::Array{Real}`:  BDDC smoothing parameter
   - `θ::Array{Real}`:  Fourier mode frequency array (one frequency per dimension)
 
-# Optional Arguments:
+# Keyword Arguments:
 
-  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`: optional precomputed operator symbol matrix
+  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`:  precomputed operator symbol matrix, optional
 
 # Returns:
 

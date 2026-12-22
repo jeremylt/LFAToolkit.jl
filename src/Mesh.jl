@@ -3,7 +3,7 @@
 # ------------------------------------------------------------------------------
 
 """
-Rectangular mesh with independent scaling in each dimesion
+Rectangular mesh with independent scaling in each dimension
 """
 abstract type Mesh end
 

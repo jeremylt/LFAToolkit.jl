@@ -644,7 +644,7 @@ TensorH1LagrangeMacroBasis(
     numberquadraturepoints1d,
     numbercomponents,
     dimension,
-    numberelements1;
+    numberelements1d;
     collocatedquadrature = false,
     mapping = nothing,
 )

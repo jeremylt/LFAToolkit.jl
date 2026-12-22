@@ -24,15 +24,15 @@ Finite element operator from a gallery of options
 # Arguments:
 
   - `name::String`:                   string containing name of operator
-  - `numbernodes1d::Int`:             polynomial order of TensorH1LagrangeBasis
+  - `numbernodes1d::Int`:             number of nodes in one dimension for basis
   - `numberquadraturepoints1d::Int`:  number of quadrature points in one dimension for basis
   - `mesh::Mesh`:                     mesh for operator
 
 # Keyword Arguments:
 
-  - `collocatedquadrature::Bool = false`:                        Gauss-Legendre or Gauss-Legendre-Lobatto quadrature points
-  - `mappingUnion{Tuple{Function,Function},Nothing} = nothing`:  quadrature point mapping - sausage, Kosloff-Talezer, Hale-Trefethen strip, or no transformation
-  - `parametersUnion{NamedTuple,Nothing} = nothing`:             named tuple of model parameters
+  - `collocatedquadrature::Bool = false`:                          Gauss-Legendre or Gauss-Legendre-Lobatto quadrature points
+  - `mapping::Union{Tuple{Function,Function},Nothing} = nothing`:  quadrature point mapping - sausage, Kosloff-Talezer, Hale-Trefethen strip, or no transformation
+  - `parameters::Union{NamedTuple,Nothing} = nothing`:             named tuple of model parameters
 
 # Returns:
 
@@ -302,7 +302,7 @@ end
 
 """
 ```julia
-GalleryVectorOperator(name, numbernodes1d, numberquadraturepoints1d, numberelements1d, mesh)
+GalleryVectorOperator(name, numbernodes1d, numberquadraturepoints1d, numbercomponents, mesh)
 ```
 
 Finite element operator from a gallery of options
@@ -310,7 +310,7 @@ Finite element operator from a gallery of options
 # Arguments:
 
   - `name::String`:                   string containing name of operator
-  - `numbernodes1d::Int`:             polynomial order of TensorH1LagrangeBasis
+  - `numbernodes1d::Int`:             number of nodes in one dimension for basis
   - `numberquadraturepoints1d::Int`:  number of quadrature points in one dimension for basis
   - `numbercomponents::Int`:          number of components
   - `mesh::Mesh`:                     mesh for operator
@@ -449,7 +449,7 @@ Finite element operator from a gallery of options
 # Arguments:
 
   - `name::String`:                   string containing name of operator
-  - `numbernodes1d::Int`:             polynomial order of TensorH1LagrangeBasis
+  - `numbernodes1d::Int`:             number of nodes in one dimension for basis
   - `numberquadraturepoints1d::Int`:  number of quadrature points in one dimension for basis
   - `numberelements1d::Int`:          number of elements in macro-element
   - `mesh::Mesh`:                     mesh for operator
@@ -457,7 +457,7 @@ Finite element operator from a gallery of options
 # Keyword Arguments:
 
   - `mapping::Union{Tuple{Function,Function},Nothing} = nothing`:  quadrature point mapping - sausage, Kosloff-Talezer, Hale-Trefethen strip, or no transformation
-  - `parameters::Union{NamedTuple,Nothing}` = nothing:             named tuple of model parameters
+  - `parameters::Union{NamedTuple,Nothing} = nothing`:             named tuple of model parameters
 
 # Returns:
 
@@ -829,7 +829,7 @@ Convenience constructor for advection operator
 
 # Keyword Arguments:
 
-  - `parameters::NamedTuple = ([wind = [1., 1.],)`:  named tuple of model parameters, defines wind speed
+  - `parameters::NamedTuple = (wind = [1., 1.],)`:  named tuple of model parameters, defines wind speed
 
 # Returns:
 
@@ -940,7 +940,7 @@ Convenience constructor for SUPG mass matrix operator
 
 # Keyword Arguments:
 
-  - `parameters::NamedTuple = ([wind = [1., 1.], τ = 1.0)`:  named tuple of model parameters, defines wind speed and SUPG scaling
+  - `parameters::NamedTuple = (wind = [1., 1.], τ = 1.0)`:  named tuple of model parameters, defines wind speed and SUPG scaling
 
 # Returns:
 
@@ -1057,7 +1057,7 @@ Convenience constructor for SUPG advection operator
 
 # Keyword Arguments:
 
-  - `parameters::NamedTuple = ([wind = [1., 1.], τ = 1.0)`:  named tuple of model parameters, defines wind speed and SUPG scaling
+  - `parameters::NamedTuple = (wind = [1., 1.], τ = 1.0)`:  named tuple of model parameters, defines wind speed and SUPG scaling
 
 # Returns:
 

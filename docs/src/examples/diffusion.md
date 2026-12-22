@@ -1,13 +1,13 @@
-## Diffusion operator
+## Diffusion Operator
 
 This is an example of various preconditioners for the 2D scalar diffusion problem.
 
-### Problem formulation
+### Problem Formulation
 
 The scalar diffusion problem is given by
 
 ```math
-\nabla^2 u = f
+-\nabla^2 u = f
 ```
 
 with a weak form of
@@ -23,7 +23,7 @@ In this weak formulation, boundary terms have been omitted, as they are not pres
 
 Plot for the symbol of the finite element operator for the 2D scalar diffusion problem with cubic basis.
 
-### LFAToolkit code
+### LFAToolkit Code
 
 The diffusion operator is the classical test case for multigrid preconditioners and solvers.
 
@@ -127,8 +127,6 @@ Example plot for the symbol of multilevel h-multigrid with a cubic Chebyshev smo
 
 #### Lumped BDDC
 
-
-
 This is an example of a simple lumped BDDC preconditioner.
 
 ````@eval
@@ -140,6 +138,8 @@ $(read("../../../examples/ex221_lumped_bddc.jl", String))
 """)
 ````
 ![](../img/221_lumped_bddc_spectral_radius_3_2d.png)
+
+#### Dirichlet BDDC
 
 This is an example of a simple Dirichlet BDDC preconditioner.
 

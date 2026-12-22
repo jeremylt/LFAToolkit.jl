@@ -1,6 +1,6 @@
 ## Preconditioner: Chebyshev
 
-This smoother provides Chekyshev polynomial smoothing of a runtime specified order.
+This smoother provides Chebyshev polynomial smoothing of a runtime specified order.
 
 ### Chebyshev Type
 

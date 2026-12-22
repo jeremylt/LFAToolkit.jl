@@ -8,7 +8,7 @@
 
 """
 ```julia
-Pmultigrid(fineoperator, coarseoperator, smoother, prolongationbases)
+PMultigrid(fineoperator, coarseoperator, smoother, prolongationbases)
 ```
 
 P-Multigrid preconditioner for finite element operators
@@ -104,7 +104,7 @@ end
 
 """
 ```julia
-Hmultigrid(fineoperator, coarseoperator, smoother, prolongationbases)
+HMultigrid(fineoperator, coarseoperator, smoother, prolongationbases)
 ```
 
 H-Multigrid preconditioner for finite element operators

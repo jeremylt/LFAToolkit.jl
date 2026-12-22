@@ -14,7 +14,7 @@ Finite Element operator input or output, with a basis and evaluation mode
   - `basis::AbstractBasis`:                           finite element basis for the field
   - `evaluationmodes::AbstractArray{EvaluationMode`:  array of basis evaluation modes; note: quadrature weights must be listed in a separate operator field
 
-# Optional Agrument:
+# Optional Argument:
 
   - `name::String`:  name of operator field
 

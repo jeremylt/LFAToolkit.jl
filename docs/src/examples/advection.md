@@ -1,8 +1,8 @@
-## Advection operator
+## Advection Operator
 
 This is an example of the 1D scalar advection problem.
 
-### Problem formulation
+### Problem Formulation
 
 The advection problem is given by
 
@@ -20,7 +20,7 @@ The weak form is given by
 for an appropriate test space ``V \subseteq H^1 \left( \Omega \right)`` on the domain.
 In this weak formulation, boundary terms have been omitted, as they are not present on the infinite grid for Local Fourier Analysis.
 
-### LFAToolkit code
+### LFAToolkit Code
 
 The advection operator is a classical test case to see dispersion spectrum inside LFAToolkit.
 Here we show the advection operator on a non-polynomial basis derived from the Hale-Trefethen strip transformation applied to a H1 Lagrange basis.

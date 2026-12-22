@@ -43,7 +43,7 @@ Tensor product basis
 
 # Keyword Arguments:
 
-  - `numberelements1d = 1`:      number of subelements, for macroelement bases
+  - `numberelements1d = 1`:  number of subelements, for macroelement bases
 
 # Returns:
 
@@ -193,7 +193,7 @@ Non-tensor basis
 
 # Keyword Arguments:
 
-  - `numberelements = 1`:      number of subelements, for macroelement bases
+  - `numberelements = 1`:  number of subelements, for macroelement bases
 
 # Returns:
 
@@ -569,7 +569,7 @@ for dimension = 1:3
     # setup basis
     basis = TensorH1LagrangeBasis(4, 3, 2, dimension)
 
-    # get true quadratrue weights
+    # get true quadrature weights
     trueweights1d = [5 / 9, 8 / 9, 5 / 9]
     trueweights = []
     if dimension == 1
@@ -953,7 +953,7 @@ Get interface nodes for basis
 
 # Returns:
 
-  - basis primal nodes vector
+  - basis interface nodes vector
 
 # Example:
 

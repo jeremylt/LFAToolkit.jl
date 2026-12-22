@@ -93,7 +93,7 @@ Minor bugfixes:
 * Typo fixes
 * `src` directory reorganized to better support future development
 
-## v0.2 - 25 Fex 2021
+## v0.2 - 25 Feb 2021
 
 This release includes updated functionality and an improved interface.
 

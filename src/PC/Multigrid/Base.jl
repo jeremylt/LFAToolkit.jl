@@ -82,7 +82,7 @@ end
 
 """
 ```julia
-getnodecoordinateddifferences(multigrid)
+getnodecoordinatedifferences(multigrid)
 ```
 
 Compute or retrieve the array of differences in coordinates between nodes
@@ -207,8 +207,8 @@ Compute the symbol matrix for a multigrid prolongation operator
 
 # Arguments:
 
-  - `multigrid`: Multigrid operator to compute prolongation symbol matrix for
-  - `θ`:         Fourier mode frequency array (one frequency per dimension)
+  - `multigrid`:  Multigrid operator to compute prolongation symbol matrix for
+  - `θ`:          Fourier mode frequency array (one frequency per dimension)
 
 # Returns:
 
@@ -278,18 +278,18 @@ end
 computesymbols(multigrid, p, v, θ)
 ```
 
-Compute or retrieve the symbol matrix for a Jacobi preconditioned operator
+Compute or retrieve the symbol matrix for a multigrid preconditioned operator
 
 # Arguments:
 
   - `multigrid::Multigrid`:  multigrid preconditioner to compute symbol matrix for
-  - `p::Array{Real}`:        smoothing paramater array
+  - `p::Array{Real}`:        smoothing parameter array
   - `v::Array{Int}`:         pre and post smooths iteration count array, 0 indicates no pre or post smoothing
   - `θ::Array{Real}`:        Fourier mode frequency array (one frequency per dimension)
 
-# Optional Arguments:
+# Keyword Arguments:
 
-  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`: optional precomputed operator symbol matrix
+  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`:  precomputed operator symbol matrix, optional
 
 # Returns:
 

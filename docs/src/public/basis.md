@@ -16,7 +16,7 @@ TensorBasis
 NonTensorBasis
 ```
 
-### Singe Element Bases
+### Single Element Bases
 
 These bases represent common tensor product finite element bases used for continuous Galerkin methods.
 

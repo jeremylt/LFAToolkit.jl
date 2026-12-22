@@ -1,8 +1,8 @@
-## Streamline-Upwind/Petrov-Galerkin (SUPG) advection operator
+## Streamline-Upwind/Petrov-Galerkin (SUPG) Advection Operator
 
 This is an example of the 1D scalar SUPG advection problem.
 
-### Problem formulation
+### Problem Formulation
 
 The advection problem is given by
 
@@ -22,7 +22,7 @@ The SUPG stabilization is controlled by the parameter ``τ``, where ``τ = 0`` g
 
 For discussion on SUPG, see [hughes1979](@cite), [brooks1982](@cite), and [whiting2003](@cite).
 
-### LFAToolkit code
+### LFAToolkit Code
 
 The symbol of the continuous advection operator ``u_t + c u_x = 0`` applied to the Fourier mode ``e^{i\theta x}`` is ``i\theta``.
 The finite element discretization yields ``M u_t + A u = 0``, and thus we are interested in the symbol of ``-M^{-1} A``.

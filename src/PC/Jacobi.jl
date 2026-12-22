@@ -163,13 +163,13 @@ Compute or retrieve the symbol matrix for a Jacobi preconditioned operator
 
 # Arguments:
 
-  - `jacobi::Jacobi`:   Jacobi preconditioner to compute symbol matrix for
-  - `ω::Array{Real}`:   smoothing weighting factor array
-  - `θ::Array{Real}`:   Fourier mode frequency array (one frequency per dimension)
+  - `jacobi::Jacobi`:  Jacobi preconditioner to compute symbol matrix for
+  - `ω::Array{Real}`:  smoothing weighting factor array
+  - `θ::Array{Real}`:  Fourier mode frequency array (one frequency per dimension)
 
-# Optional Arguments:
+# Keyword Arguments:
 
-  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`: optional precomputed operator symbol matrix
+  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`:  precomputed operator symbol matrix, optional
 
 # Returns:
 

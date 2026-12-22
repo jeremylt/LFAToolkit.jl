@@ -14,5 +14,6 @@ Pages = [
     "private/pc/chebyshev.md",
     "private/pc/multigrid.md",
     "private/pc/bddc.md",
+    "private/internalutilities.md",
 ]
 ```

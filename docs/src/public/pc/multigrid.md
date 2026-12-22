@@ -8,7 +8,7 @@ MultigridType.MgridType
 
 ### P-Multigrid
 
-#### Example
+#### Examples
 
 This is an example of a simple p-multigrid preconditioner.
 
@@ -49,7 +49,7 @@ computesymbols(::Multigrid, ::Array{<:Real}, ::Array{Int}, ::Array{<:Real})
 
 ### H-Multigrid
 
-#### Example
+#### Examples
 
 This is an example of a simple h-multigrid preconditioner.
 

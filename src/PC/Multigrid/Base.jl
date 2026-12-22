@@ -215,23 +215,20 @@ Compute the symbol matrix for a multigrid prolongation operator
   - symbol matrix for the multigrid prolongation operator
 """
 function computesymbolsprolongation(multigrid::Multigrid, θ::Array)
+    # validity check
+    if length(θ) != multigrid.fineoperator.dimension
+        throw(ArgumentError("Must provide as many values of θ as the mesh has dimensions"))
+    end
+
     # setup
-    dimension = multigrid.fineoperator.dimension
     rowmodemap = multigrid.fineoperator.rowmodemap
     columnmodemap = multigrid.coarseoperator.columnmodemap
     prolongationmatrix = multigrid.prolongationmatrix
-    numberrows, numbercolumns = size(prolongationmatrix)
     nodecoordinatedifferences = multigrid.nodecoordinatedifferences
-    symbolmatrixnodes = zeros(ComplexF64, numberrows, numbercolumns)
 
     # compute
-    for i = 1:numberrows, j = 1:numbercolumns
-        if !iszero(prolongationmatrix[i, j])
-            symbolmatrixnodes[i, j] =
-                prolongationmatrix[i, j] *
-                ℯ^(im * sum(θ[k] * nodecoordinatedifferences[i, j, k] for k = 1:dimension))
-        end
-    end
+    symbolmatrixnodes =
+        symbolmatrixnodeshelper_sparse(prolongationmatrix, nodecoordinatedifferences, θ)
     symbolmatrixmodes = rowmodemap * symbolmatrixnodes * columnmodemap
 
     # return

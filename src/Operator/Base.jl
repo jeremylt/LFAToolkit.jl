@@ -940,14 +940,17 @@ function computesymbols(operator::Operator, θ::Array{<:Real})
     elementmatrix = operator.elementmatrix
     numberrows, numbercolumns = size(elementmatrix)
     nodecoordinatedifferences = operator.nodecoordinatedifferences
-    symbolmatrixnodes = zeros(ComplexF64, numberrows, numbercolumns)
 
     # compute
-    for i = 1:numberrows, j = 1:numbercolumns
-        symbolmatrixnodes[i, j] =
-            elementmatrix[i, j] *
-            ℯ^(im * sum(θ[k] * nodecoordinatedifferences[i, j, k] for k = 1:dimension))
-    end
+    symbolmatrixnodes = symbolmatrixnodeshelper(
+        elementmatrix,
+        numberrows,
+        numbercolumns,
+        1:numberrows,
+        1:numbercolumns,
+        nodecoordinatedifferences,
+        θ,
+    )
     symbolmatrixmodes = rowmodemap * symbolmatrixnodes * columnmodemap
 
     # return

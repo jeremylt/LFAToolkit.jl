@@ -12,7 +12,7 @@ using FastGaussQuadrature: gausslegendre, gausslobatto
 using LinearAlgebra: Diagonal, eigen, eigvals, I, kron
 using Polynomials: Polynomial, derivative
 using Printf: @printf
-using SparseArrays: dropzeros!, spzeros
+using SparseArrays: SparseMatrixCSC, dropzeros!, nonzeros, nzrange, rowvals, sparse, spzeros
 
 # ------------------------------------------------------------------------------
 # imports
@@ -24,6 +24,8 @@ include("Mesh.jl")
 # bases
 include("Basis/Base.jl")
 include("Basis/Constructors.jl")
+# internal utilities
+include("InternalUtilities.jl")
 # operator fields
 include("OperatorField.jl")
 # operators

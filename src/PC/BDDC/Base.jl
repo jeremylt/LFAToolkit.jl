@@ -961,33 +961,24 @@ function computesymbolsinjection(bddc::BDDC, θ::Array)
         elementmatrix = bddc.operator.elementmatrix
 
         # -- harmonic operator
-        A_ΓI_nodes = zeros(ComplexF64, numbernodes, numbernodes)
-        for i = 1:numberinterfacenodes, j = 1:numberinteriornodes
-            indxi = bddc.interfacenodes[i]
-            indxj = bddc.interiornodes[j]
-            A_ΓI_nodes[indxi, indxj] =
-                elementmatrix[indxi, indxj] *
-                ℯ^(
-                    im * sum(
-                        θ[k] * nodecoordinatedifferences[indxi, indxj, k] for
-                        k = 1:dimension
-                    )
-                )
-        end
-        A_II_inv = bddc.interiorinverse
-        A_II_inv_nodes = zeros(ComplexF64, numbernodes, numbernodes)
-        for i = 1:numberinteriornodes, j = 1:numberinteriornodes
-            indxi = bddc.interiornodes[i]
-            indxj = bddc.interiornodes[j]
-            A_II_inv_nodes[indxi, indxj] =
-                A_II_inv[i, j] *
-                ℯ^(
-                    im * sum(
-                        θ[k] * nodecoordinatedifferences[indxi, indxj, k] for
-                        k = 1:dimension
-                    )
-                )
-        end
+        A_ΓI_nodes = symbolmatrixnodeshelper_permutedboth(
+            elementmatrix,
+            numbernodes,
+            numbernodes,
+            bddc.interfacenodes,
+            bddc.interiornodes,
+            nodecoordinatedifferences,
+            θ,
+        )
+        A_II_inv_nodes = symbolmatrixnodeshelper_permutedout(
+            bddc.interiorinverse,
+            numbernodes,
+            numbernodes,
+            bddc.interiornodes,
+            bddc.interiornodes,
+            nodecoordinatedifferences,
+            θ,
+        )
         𝓗_T = A_ΓI_nodes * A_II_inv_nodes
         𝓗_T_mixed = spzeros(ComplexF64, numbermixed, numbermixed)
         𝓗_T_mixed[(numberprimalmodes+1):end, (numberprimalmodes+1):end] =
@@ -1178,45 +1169,39 @@ function computesymbols(
 
     # subdomain solver
     A_rr_inv = bddc.subassembledinverse
-    A_rr_inv_nodes = zeros(ComplexF64, numbersubassemblednodes, numbersubassemblednodes)
-    for i = 1:numbersubassemblednodes, j = 1:numbersubassemblednodes
-        indxi = bddc.subassemblednodes[i]
-        indxj = bddc.subassemblednodes[j]
-        A_rr_inv_nodes[i, j] =
-            A_rr_inv[i, j] *
-            ℯ^(
-                im *
-                sum(θ[k] * nodecoordinatedifferences[indxi, indxj, k] for k = 1:dimension)
-            )
-    end
+    A_rr_inv_nodes = symbolmatrixnodeshelper(
+        A_rr_inv,
+        numbersubassemblednodes,
+        numbersubassemblednodes,
+        bddc.subassemblednodes,
+        bddc.subassemblednodes,
+        nodecoordinatedifferences,
+        θ,
+    )
 
     # mixed subassembled primal matrices
-    Â_Πr_nodes = zeros(ComplexF64, numberprimalnodes, numbersubassemblednodes)
-    for i = 1:numberprimalnodes, j = 1:numbersubassemblednodes
-        indxi = bddc.primalnodes[i]
-        indxj = bddc.subassemblednodes[j]
-        Â_Πr_nodes[i, j] =
-            elementmatrix[indxi, indxj] *
-            ℯ^(
-                im *
-                sum(θ[k] * nodecoordinatedifferences[indxi, indxj, k] for k = 1:dimension)
-            )
-    end
+    Â_Πr_nodes = symbolmatrixnodeshelper_permutedin(
+        elementmatrix,
+        numberprimalnodes,
+        numbersubassemblednodes,
+        bddc.primalnodes,
+        bddc.subassemblednodes,
+        nodecoordinatedifferences,
+        θ,
+    )
     Â_Πr_modes = bddc.primalrowmodemap * Â_Πr_nodes
 
     # Schur complement
     Ŝ_Π = bddc.schur
-    Ŝ_Π_nodes = zeros(ComplexF64, numberprimalnodes, numberprimalnodes)
-    for i = 1:numberprimalnodes, j = 1:numberprimalnodes
-        indxi = bddc.primalnodes[i]
-        indxj = bddc.primalnodes[j]
-        Ŝ_Π_nodes[i, j] =
-            Ŝ_Π[i, j] *
-            ℯ^(
-                im *
-                sum(θ[k] * nodecoordinatedifferences[indxi, indxj, k] for k = 1:dimension)
-            )
-    end
+    Ŝ_Π_nodes = symbolmatrixnodeshelper(
+        Ŝ_Π,
+        numberprimalnodes,
+        numberprimalnodes,
+        bddc.primalnodes,
+        bddc.primalnodes,
+        nodecoordinatedifferences,
+        θ,
+    )
     Ŝ_Π_inv_modes = (bddc.primalrowmodemap * Ŝ_Π_nodes * bddc.primalcolumnmodemap)^-1
 
     # subassembled nodes primal modes

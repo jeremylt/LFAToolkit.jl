@@ -607,43 +607,40 @@ function computesymbols(
         c = (upper - lower) / 2
         β_0 = -c^2 / (2 * α)
         γ_1 = -(α + β_0)
-        E_0 = I
-        E_1 = I - (1 / α) * D_inv_A * E_0
-        E_n = I
+        E_0 = Matrix{eltype(D_inv_A)}(I, size(D_inv_A))
+        E_1 = Matrix{eltype(D_inv_A)}(I, size(D_inv_A)) .- (1 / α) .* D_inv_A
+        E_n = similar(E_1)
         for _ = 2:k
-            E_n = (D_inv_A * E_1 - α * E_1 - β_0 * E_0) / γ_1
+            E_n .= (D_inv_A * E_1 .- α .* E_1 .- β_0 .* E_0) ./ γ_1
             β_0 = (c / 2)^2 / γ_1
             γ_1 = -(α + β_0)
-            E_0 = E_1
-            E_1 = E_n
+            E_0, E_1, E_n = E_1, E_n, E_0
         end
         # return
         return E_1
     elseif chebyshev.type == ChebyshevType.fourth
-        argument = I - 2 * D_inv_A / upper
-        W_0 = I
-        W_1 = 2 * argument + I
-        W_n = I
+        argument = Matrix{eltype(D_inv_A)}(I, size(D_inv_A)) .- 2 * D_inv_A / upper
+        W_0 = Matrix{eltype(D_inv_A)}(I, size(D_inv_A))
+        W_1 = 2 .* argument .+ Matrix{eltype(D_inv_A)}(I, size(D_inv_A))
+        W_n = similar(W_1)
         for _ = 2:k
-            W_n = 2 * argument * W_1 - W_0
-            W_0 = W_1
-            W_1 = W_n
+            W_n .= (2 .* argument * W_1) .- W_0
+            W_0, W_1, W_n = W_1, W_n, W_0
         end
         # return
-        return W_1 / (2 * k + 1)
+        return W_1 ./ (2 * k + 1)
     elseif chebyshev.type == ChebyshevType.opt_fourth
-        argument = I - 2 * D_inv_A / upper
-        W_0 = I
-        W_1 = 2 * argument + I
-        W_n = I
+        argument = Matrix{eltype(D_inv_A)}(I, size(D_inv_A)) .- 2 * D_inv_A / upper
+        W_0 = Matrix{eltype(D_inv_A)}(I, size(D_inv_A))
+        W_1 = 2 .* argument .+ Matrix{eltype(D_inv_A)}(I, size(D_inv_A))
+        W_n = similar(W_1)
         betas = getbetas(k)
         append!(betas, 0)
-        P_k = (1 - betas[1]) * W_0 + (betas[1] - betas[2]) / 3 * W_1
+        P_k = (1 - betas[1]) .* W_0 .+ ((betas[1] - betas[2]) / 3) .* W_1
         for n = 2:k
-            W_n = 2 * argument * W_1 - W_0
-            P_k = P_k + (betas[n] - betas[n+1]) / (2 * n + 1) * W_n
-            W_0 = W_1
-            W_1 = W_n
+            W_n .= (2 * argument * W_1) .- W_0
+            P_k .+= ((betas[n] - betas[n+1]) / (2 * n + 1)) .* W_n
+            W_0, W_1, W_n = W_1, W_n, W_0
         end
         # return
         return P_k

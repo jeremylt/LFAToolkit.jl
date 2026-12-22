@@ -3,6 +3,7 @@
 These functions are utilities for common internal tasks.
 
 ```@docs
+LFAToolkit.identityminus!
 LFAToolkit.symbolmatrixnodeshelper
 LFAToolkit.symbolmatrixnodeshelper_sparse
 LFAToolkit.symbolmatrixnodeshelper_permutedin

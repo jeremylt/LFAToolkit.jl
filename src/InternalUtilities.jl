@@ -3,6 +3,18 @@
 # ------------------------------------------------------------------------------
 
 """
+Replace a square matrix with the identity minus that matrix.
+"""
+function identityminus!(A)
+    size(A, 1) == size(A, 2) || throw(DimensionMismatch("matrix must be square"))
+    A .= .-A
+    for i in axes(A, 1)
+        A[i, i] += 1
+    end
+    return A
+end
+
+"""
 ```julia
 symbolmatrixnodeshelper(A, m, n, nodesi, nodesj, differences, θ)
 ```

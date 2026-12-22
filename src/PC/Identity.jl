@@ -102,9 +102,9 @@ A = computesymbols(identity, [], []);
 ```
 """
 function computesymbols(
-    _::IdentityPC,
-    _::Array,
-    _::Array;
+    identity::IdentityPC,
+    ω::Array,
+    θ::Array;
     A::Union{Matrix{ComplexF64},Nothing} = nothing,
 )
     # return

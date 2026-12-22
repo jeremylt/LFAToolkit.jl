@@ -22,7 +22,7 @@ Jacobi diagonal preconditioner for finite element operators
 ```jldoctest
 # setup
 mesh = Mesh2D(1.0, 1.0);
-mass = GalleryOperator(\"mass\", 4, 4, mesh);
+mass = GalleryOperator("mass", 4, 4, mesh);
 
 # preconditioner
 jacobi = Jacobi(mass);
@@ -104,7 +104,7 @@ Compute or retrieve the inverse of the symbol matrix diagonal for a Jacobi
 ```jldoctest
 # setup
 mesh = Mesh1D(1.0);
-diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh);
+diffusion = GalleryOperator("diffusion", 3, 3, mesh);
 
 # preconditioner
 jacobi = Jacobi(diffusion);
@@ -167,6 +167,10 @@ Compute or retrieve the symbol matrix for a Jacobi preconditioned operator
   - `ω::Array{Real}`:   smoothing weighting factor array
   - `θ::Array{Real}`:   Fourier mode frequency array (one frequency per dimension)
 
+# Optional Arguments:
+
+  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`: optional precomputed operator symbol matrix
+
 # Returns:
 
   - symbol matrix for the Jacobi preconditioned operator
@@ -186,7 +190,7 @@ for dimension = 1:3
     elseif dimension == 3
         mesh = Mesh3D(1.0, 1.0, 1.0)
     end
-    diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh)
+    diffusion = GalleryOperator("diffusion", 3, 3, mesh)
 
     # preconditioner
     jacobi = Jacobi(diffusion)
@@ -209,14 +213,20 @@ end
 
 ```
 """
-function computesymbols(jacobi::Jacobi, ω::Array{<:Real}, θ::Array{<:Real})
+function computesymbols(
+    jacobi::Jacobi,
+    ω::Array{<:Real},
+    θ::Array{<:Real};
+    A::Union{Matrix{ComplexF64},Nothing} = nothing,
+)
     # validate number of parameters
     if length(ω) != 1
         throw(error("exactly one parameter required for Jacobi smoothing")) # COV_EXCL_LINE
     end
 
     # return
-    return I - ω[1] * jacobi.operatordiagonalinverse * computesymbols(jacobi.operator, θ)
+    A = isnothing(A) ? computesymbols(jacobi.operator, θ) : A
+    return I - ω[1] * jacobi.operatordiagonalinverse * A
 end
 
 # ------------------------------------------------------------------------------

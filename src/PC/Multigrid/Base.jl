@@ -139,8 +139,8 @@ mesh = Mesh2D(1.0, 1.0);
 ctofbasis = TensorH1LagrangeBasis(2, 3, 1, 2; collocatedquadrature = true);
 
 # operators
-finediffusion = GalleryOperator(\"diffusion\", 3, 3, mesh);
-coarsediffusion = GalleryOperator(\"diffusion\", 2, 3, mesh);
+finediffusion = GalleryOperator("diffusion", 3, 3, mesh);
+coarsediffusion = GalleryOperator("diffusion", 2, 3, mesh);
 
 # smoother
 jacobi = Jacobi(finediffusion);
@@ -226,9 +226,11 @@ function computesymbolsprolongation(multigrid::Multigrid, θ::Array)
 
     # compute
     for i = 1:numberrows, j = 1:numbercolumns
-        symbolmatrixnodes[i, j] =
-            prolongationmatrix[i, j] *
-            ℯ^(im * sum([θ[k] * nodecoordinatedifferences[i, j, k] for k = 1:dimension]))
+        if !iszero(prolongationmatrix[i, j])
+            symbolmatrixnodes[i, j] =
+                prolongationmatrix[i, j] *
+                ℯ^(im * sum(θ[k] * nodecoordinatedifferences[i, j, k] for k = 1:dimension))
+        end
     end
     symbolmatrixmodes = rowmodemap * symbolmatrixnodes * columnmodemap
 
@@ -288,6 +290,10 @@ Compute or retrieve the symbol matrix for a Jacobi preconditioned operator
   - `v::Array{Int}`:         pre and post smooths iteration count array, 0 indicates no pre or post smoothing
   - `θ::Array{Real}`:        Fourier mode frequency array (one frequency per dimension)
 
+# Optional Arguments:
+
+  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`: optional precomputed operator symbol matrix
+
 # Returns:
 
   - symbol matrix for the multigrid preconditioned operator
@@ -310,8 +316,8 @@ for dimension = 1:3
     ctofbasis = TensorH1LagrangeBasis(3, 5, 1, dimension; collocatedquadrature = true)
 
     # operators
-    finediffusion = GalleryOperator(\"diffusion\", 5, 5, mesh)
-    coarsediffusion = GalleryOperator(\"diffusion\", 3, 5, mesh)
+    finediffusion = GalleryOperator("diffusion", 5, 5, mesh)
+    coarsediffusion = GalleryOperator("diffusion", 3, 5, mesh)
 
     # smoother
     jacobi = Jacobi(finediffusion)
@@ -327,9 +333,9 @@ for dimension = 1:3
     if dimension == 1
         @assert maximum(eigenvalues) ≈ 0.64
     elseif dimension == 2
-        @assert maximum(eigenvalues) ≈ 0.9082562365654528
+        @assert maximum(eigenvalues) ≈ 0.9082562365654518
     elseif dimension == 3
-        @assert maximum(eigenvalues) ≈ 1.4359882222222669
+        @assert maximum(eigenvalues) ≈ 1.4359882222222664
     end
 end
 
@@ -341,7 +347,8 @@ function computesymbols(
     multigrid::Multigrid,
     p::Array{<:Real},
     v::Array{Int},
-    θ::Array{<:Real},
+    θ::Array{<:Real};
+    A::Union{Matrix{ComplexF64},Nothing} = nothing,
 )
     # validate number of parameters
     if length(v) != 2
@@ -349,24 +356,29 @@ function computesymbols(
     end
 
     # compute component symbols
-    S_f = computesymbols(multigrid.smoother, p, θ)
+    A_f = isnothing(A) ? computesymbols(multigrid.fineoperator, θ) : A
+    S_f = computesymbols(multigrid.smoother, p, θ; A = A_f)
 
     P_ctof = computesymbolsprolongation(multigrid, θ)
     R_ftoc = P_ctof'
 
-    A_f = computesymbols(multigrid.fineoperator, θ)
-    A_c_inv = []
     if isa(multigrid.coarseoperator, Operator)
-        A_c_inv = computesymbols(multigrid.coarseoperator, θ)^-1
+        A_c = computesymbols(multigrid.coarseoperator, θ)
+        return S_f^v[2] * (I - P_ctof * (A_c \ (R_ftoc * A_f))) * S_f^v[1]
     elseif isa(multigrid.coarseoperator, Multigrid)
         A_c = computesymbols(multigrid.coarseoperator.fineoperator, θ)
-        A_c_inv = (I - computesymbols(multigrid.coarseoperator, p, v, θ)) * A_c^-1
+        return S_f^v[2] *
+               (
+                   I -
+                   P_ctof * (
+                       (I - computesymbols(multigrid.coarseoperator, p, v, θ)) *
+                       (A_c \ (R_ftoc * A_f))
+                   )
+               ) *
+               S_f^v[1]
     else
         throw(error("coarse operator not supported")) # COV_EXCL_LINE
     end
-
-    # return
-    return S_f^v[2] * (I - P_ctof * A_c_inv * R_ftoc * A_f) * S_f^v[1]
 end
 
 # ------------------------------------------------------------------------------

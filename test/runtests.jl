@@ -103,7 +103,7 @@ end
 @testset "  ex202: p-multigrid multilevel example      " begin
     include("../examples/ex202_pmultigrid_multilevel.jl")
 
-    @test maximum(eigenvalues) ≈ 0.07661416476317891
+    @test maximum(eigenvalues) ≈ 0.07661416476317928
 end
 
 # ------------------------------------------------------------------------------
@@ -123,7 +123,7 @@ end
 @testset "  ex212: h-multigrid multilevel example      " begin
     include("../examples/ex212_hmultigrid_multilevel.jl")
 
-    @test maximum(eigenvalues) ≈ 0.06922195649613641
+    @test maximum(eigenvalues) ≈ 0.06922195649613663
 end
 
 # ------------------------------------------------------------------------------

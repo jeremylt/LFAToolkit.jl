@@ -18,7 +18,7 @@ Identity preconditioner to investigate multigrid without smoother
 ```jldoctest
 # setup
 mesh = Mesh2D(1.0, 1.0);
-mass = GalleryOperator(\"mass\", 4, 4, mesh);
+mass = GalleryOperator("mass", 4, 4, mesh);
 
 # preconditioner
 identity = IdentityPC(mass);
@@ -71,6 +71,10 @@ Compute or retrieve the symbol matrix for a identity preconditioned operator
   - `ω::Array`:              smoothing weighting factor array
   - `θ::Array`:              Fourier mode frequency array (one frequency per dimension)
 
+# Optional Arguments:
+
+  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`: optional precomputed operator symbol matrix
+
 # Returns:
 
   - symbol matrix for the identity preconditioner (I)
@@ -82,7 +86,7 @@ using LinearAlgebra
 
 # setup
 mesh = Mesh2D(1.0, 1.0);
-mass = GalleryOperator(\"mass\", 4, 4, mesh);
+mass = GalleryOperator("mass", 4, 4, mesh);
 
 # preconditioner
 identity = IdentityPC(mass);
@@ -97,7 +101,12 @@ A = computesymbols(identity, [], []);
 
 ```
 """
-function computesymbols(_::IdentityPC, _::Array, _::Array)
+function computesymbols(
+    _::IdentityPC,
+    _::Array,
+    _::Array;
+    A::Union{Matrix{ComplexF64},Nothing} = nothing,
+)
     # return
     return I
 end

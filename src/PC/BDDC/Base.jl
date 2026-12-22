@@ -91,7 +91,7 @@ Compute or retrieve the primal nodes for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify primal nodes
@@ -140,7 +140,7 @@ Compute or retrieve the subassembled nodes for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify subassembled nodes
@@ -180,7 +180,7 @@ Compute or retrieve the interface nodes for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # get true interface nodes
@@ -239,7 +239,7 @@ Compute or retrieve the interior nodes for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # get true interface nodes
@@ -286,7 +286,7 @@ Compute or retrieve the primal modes for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify primal nodes
@@ -334,7 +334,7 @@ Compute or retrieve the subassembled modes for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify subassembled modes
@@ -374,7 +374,7 @@ Compute or retrieve the interface modes for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # get true interface modes
@@ -432,7 +432,7 @@ Compute or retrieve the interior modes for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify interior modes
@@ -470,7 +470,7 @@ Compute or retrieve the solver for subdomain for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify subassembled inverse
@@ -513,7 +513,7 @@ Compute or retrieve the solver for subdomain interior for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify interior inverse
@@ -555,7 +555,7 @@ Compute or retrieve the Schur complement matrix for a BDDC preconditioner
 # setup
 mesh = Mesh2D(1.0, 1.0);
 p = 4
-diffusion = GalleryOperator(\"diffusion\", p, p, mesh);
+diffusion = GalleryOperator("diffusion", p, p, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify Schur complement
@@ -602,7 +602,7 @@ Compute or retrieve the matrix mapping the rows of the primal BDDC matrix to the
 ```jldoctest
 # setup
 mesh = Mesh2D(1.0, 1.0);
-diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh);
+diffusion = GalleryOperator("diffusion", 3, 3, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify primal row mode map
@@ -641,7 +641,7 @@ Compute or retrieve the matrix mapping the columns of the primal BDDC matrix to 
 ```jldoctest
 # setup
 mesh = Mesh2D(1.0, 1.0);
-diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh);
+diffusion = GalleryOperator("diffusion", 3, 3, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify primal column mode map
@@ -681,7 +681,7 @@ Compute or retrieve the matrix mapping the rows of the subassembled BDDC matrix 
 ```jldoctest
 # setup
 mesh = Mesh2D(1.0, 1.0);
-diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh);
+diffusion = GalleryOperator("diffusion", 3, 3, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify subassembled row mode map
@@ -722,7 +722,7 @@ Compute or retrieve the matrix mapping the columns of the subassembled BDDC matr
 ```jldoctest
 # setup
 mesh = Mesh2D(1.0, 1.0);
-diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh);
+diffusion = GalleryOperator("diffusion", 3, 3, mesh);
 bddc = LumpedBDDC(diffusion);
 
 # verify subassembled column mode map
@@ -968,10 +968,10 @@ function computesymbolsinjection(bddc::BDDC, θ::Array)
             A_ΓI_nodes[indxi, indxj] =
                 elementmatrix[indxi, indxj] *
                 ℯ^(
-                    im * sum([
+                    im * sum(
                         θ[k] * nodecoordinatedifferences[indxi, indxj, k] for
                         k = 1:dimension
-                    ])
+                    )
                 )
         end
         A_II_inv = bddc.interiorinverse
@@ -982,10 +982,10 @@ function computesymbolsinjection(bddc::BDDC, θ::Array)
             A_II_inv_nodes[indxi, indxj] =
                 A_II_inv[i, j] *
                 ℯ^(
-                    im * sum([
+                    im * sum(
                         θ[k] * nodecoordinatedifferences[indxi, indxj, k] for
                         k = 1:dimension
-                    ])
+                    )
                 )
         end
         𝓗_T = A_ΓI_nodes * A_II_inv_nodes
@@ -1078,6 +1078,10 @@ Compute the symbol matrix for a BDDC preconditioned operator
   - `ω::Array{Real}`:  BDDC smoothing parameter
   - `θ::Array{Real}`:  Fourier mode frequency array (one frequency per dimension)
 
+# Optional Arguments:
+
+  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`: optional precomputed operator symbol matrix
+
 # Returns:
 
   - symbol matrix for the BDDC preconditioned operator
@@ -1095,7 +1099,7 @@ for dimension = 2:3
     elseif dimension == 3
         mesh = Mesh3D(1.0, 1.0, 1.0)
     end
-    diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh)
+    diffusion = GalleryOperator("diffusion", 3, 3, mesh)
     bddc = LumpedBDDC(diffusion)
 
     # compute symbols
@@ -1129,7 +1133,7 @@ for dimension = 2:3
     elseif dimension == 3
         mesh = Mesh3D(1.0, 1.0, 1.0)
     end
-    diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh)
+    diffusion = GalleryOperator("diffusion", 3, 3, mesh)
     bddc = DirichletBDDC(diffusion)
 
     # compute symbols
@@ -1150,7 +1154,12 @@ end
 
 ```
 """
-function computesymbols(bddc::BDDC, ω::Array{<:Real}, θ::Array{<:Real})
+function computesymbols(
+    bddc::BDDC,
+    ω::Array{<:Real},
+    θ::Array{<:Real};
+    A::Union{Matrix{ComplexF64},Nothing} = nothing,
+)
     # validity check
     if length(ω) != 1
         throw(error("exactly one parameter required for BDDC smoothing")) # COV_EXCL_LINE
@@ -1176,9 +1185,8 @@ function computesymbols(bddc::BDDC, ω::Array{<:Real}, θ::Array{<:Real})
         A_rr_inv_nodes[i, j] =
             A_rr_inv[i, j] *
             ℯ^(
-                im * sum([
-                    θ[k] * nodecoordinatedifferences[indxi, indxj, k] for k = 1:dimension
-                ])
+                im *
+                sum(θ[k] * nodecoordinatedifferences[indxi, indxj, k] for k = 1:dimension)
             )
     end
 
@@ -1190,9 +1198,8 @@ function computesymbols(bddc::BDDC, ω::Array{<:Real}, θ::Array{<:Real})
         Â_Πr_nodes[i, j] =
             elementmatrix[indxi, indxj] *
             ℯ^(
-                im * sum([
-                    θ[k] * nodecoordinatedifferences[indxi, indxj, k] for k = 1:dimension
-                ])
+                im *
+                sum(θ[k] * nodecoordinatedifferences[indxi, indxj, k] for k = 1:dimension)
             )
     end
     Â_Πr_modes = bddc.primalrowmodemap * Â_Πr_nodes
@@ -1206,9 +1213,8 @@ function computesymbols(bddc::BDDC, ω::Array{<:Real}, θ::Array{<:Real})
         Ŝ_Π_nodes[i, j] =
             Ŝ_Π[i, j] *
             ℯ^(
-                im * sum([
-                    θ[k] * nodecoordinatedifferences[indxi, indxj, k] for k = 1:dimension
-                ])
+                im *
+                sum(θ[k] * nodecoordinatedifferences[indxi, indxj, k] for k = 1:dimension)
             )
     end
     Ŝ_Π_inv_modes = (bddc.primalrowmodemap * Ŝ_Π_nodes * bddc.primalcolumnmodemap)^-1
@@ -1231,7 +1237,8 @@ function computesymbols(bddc::BDDC, ω::Array{<:Real}, θ::Array{<:Real})
         bddc.mixedrowmodemap * R_mixed' * Â_inv_mixed * R_mixed * bddc.mixedcolumnmodemap
 
     # return
-    return I - ω[1] * R_T_Â_inv_R_modes * computesymbols(bddc.operator, θ)
+    A = isnothing(A) ? computesymbols(bddc.operator, θ) : A
+    return I - ω[1] * R_T_Â_inv_R_modes * A
 end
 
 # ------------------------------------------------------------------------------

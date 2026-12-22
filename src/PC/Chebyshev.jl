@@ -24,7 +24,7 @@ The Chebyshev semi-iterative method is applied to the matrix ``D^{-1} A``, where
 ```jldoctest
 # setup
 mesh = Mesh2D(1.0, 1.0);
-mass = GalleryOperator(\"mass\", 4, 4, mesh);
+mass = GalleryOperator("mass", 4, 4, mesh);
 
 # preconditioner
 chebyshev = Chebyshev(mass);
@@ -115,7 +115,7 @@ Compute or retrieve the inverse of the symbol matrix diagonal for a Chebyshev pr
 ```jldoctest
 # setup
 mesh = Mesh1D(1.0);
-diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh);
+diffusion = GalleryOperator("diffusion", 3, 3, mesh);
 
 # preconditioner
 chebyshev = Chebyshev(diffusion);
@@ -157,7 +157,7 @@ Compute or retrieve the eigenvalue estimates for a Chebyshev preconditioner
 ```jldoctest
 # setup
 mesh = Mesh1D(1.0);
-diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh);
+diffusion = GalleryOperator("diffusion", 3, 3, mesh);
 
 # preconditioner
 chebyshev = Chebyshev(diffusion);
@@ -231,7 +231,7 @@ Set the scaling of the eigenvalue estimates for a Chebyshev preconditioner
 ```jldoctest
 # setup
 mesh = Mesh1D(1.0);
-diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh);
+diffusion = GalleryOperator("diffusion", 3, 3, mesh);
 
 # preconditioner
 chebyshev = Chebyshev(diffusion)
@@ -515,6 +515,10 @@ Compute or retrieve the symbol matrix for a Chebyshev preconditioned operator
   - `ω::Array{Real}`:        smoothing parameter array [degree], [degree, ``\\lambda_{\\text{max}}``], or [degree, ``\\lambda_{\\text{min}}``, ``\\lambda_{\\text{max}}``]
   - `θ::Array{Real}`:        Fourier mode frequency array (one frequency per dimension)
 
+# Optional Arguments:
+
+  - `A::Union{Matrix{ComplexF64},Nothing} = nothing`: optional precomputed operator symbol matrix
+
 # Returns:
 
   - symbol matrix for the Chebyshev preconditioned operator
@@ -534,7 +538,7 @@ for dimension = 1:3
     elseif dimension == 3
         mesh = Mesh3D(1.0, 1.0, 1.0)
     end
-    diffusion = GalleryOperator(\"diffusion\", 3, 3, mesh)
+    diffusion = GalleryOperator("diffusion", 3, 3, mesh)
 
     # preconditioner
     chebyshev = Chebyshev(diffusion)
@@ -560,7 +564,12 @@ end
 
 ```
 """
-function computesymbols(chebyshev::Chebyshev, ω::Array{<:Real}, θ::Array{<:Real})
+function computesymbols(
+    chebyshev::Chebyshev,
+    ω::Array{<:Real},
+    θ::Array{<:Real};
+    A::Union{Matrix{ComplexF64},Nothing} = nothing,
+)
     # validate number of parameters
     if length(ω) < 1
         throw(error("at least one parameter required for Chebyshev smoothing")) # COV_EXCL_LINE
@@ -572,7 +581,7 @@ function computesymbols(chebyshev::Chebyshev, ω::Array{<:Real}, θ::Array{<:Rea
     end
 
     # get operator symbol
-    A = computesymbols(chebyshev.operator, θ)
+    A = isnothing(A) ? computesymbols(chebyshev.operator, θ) : A
 
     # set eigenvalue estimates
     λ_min = 0

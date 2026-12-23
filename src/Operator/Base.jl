@@ -96,6 +96,9 @@ mutable struct Operator
     outputcoordinates::AbstractArray{Float64}
     nodecoordinatedifferences::AbstractArray{Float64}
 
+    # scratch
+    nodesscratch::Matrix{ComplexF64}
+
     # inner constructor
     Operator(
         weakform::Function,
@@ -103,8 +106,8 @@ mutable struct Operator
         inputs::AbstractArray{OperatorField},
         outputs::AbstractArray{OperatorField},
     ) = (
-        dimension = 0;
-        numberquadraturepoints = 0;
+        dimension::Int = 0;
+        numberquadraturepoints::Int = 0;
 
         # check inputs valididy
         if length(inputs) < 1
@@ -833,6 +836,45 @@ function getnodecoordinatedifferences(operator::Operator)
     return getfield(operator, :nodecoordinatedifferences)
 end
 
+"""
+```julia
+getnodesscratch(operator)
+```
+
+Allocate or retrieve the scratch space for computing symbol matrix for nodes
+
+# Returns:
+
+  - scratch space for computing the symbol matrix for the nodes
+
+# Example:
+
+```jldoctest
+# setup
+mesh = Mesh1D(1.0);
+mass = GalleryOperator("mass", 4, 4, mesh);
+
+# allocate scratch space
+scratch = mass.nodesscratch;
+
+# verify
+@assert scratch ≈ zeros(ComplexF64, 4, 4)
+
+# output
+
+```
+"""
+function getnodesscratch(operator::Operator)
+    # allocate if needed
+    if !isdefined(operator, :nodesscratch)
+        numberrows, numbercolumns = size(operator.elementmatrix)
+        operator.nodesscratch = zeros(ComplexF64, numberrows, numbercolumns)
+    end
+
+    # return
+    return getfield(operator, :nodesscratch)
+end
+
 # ------------------------------------------------------------------------------
 # get/set property
 # ------------------------------------------------------------------------------
@@ -856,6 +898,8 @@ function Base.getproperty(operator::Operator, f::Symbol)
         return getoutputcoordinates(operator)
     elseif f == :nodecoordinatedifferences
         return getnodecoordinatedifferences(operator)
+    elseif f == :nodesscratch
+        return getnodesscratch(operator)
     else
         return getfield(operator, f)
     end
@@ -929,32 +973,21 @@ end
 """
 function computesymbols(operator::Operator, θ::Array{<:Real})
     # validity check
-    dimension = length(θ)
+    dimension::Int = length(θ)
     if dimension != operator.inputs[1].basis.dimension
         throw(ArgumentError("Must provide as many values of θ as the mesh has dimensions")) # COV_EXCL_LINE
     end
 
-    # setup
-    rowmodemap = operator.rowmodemap
-    columnmodemap = operator.columnmodemap
-    elementmatrix = operator.elementmatrix
-    numberrows, numbercolumns = size(elementmatrix)
-    nodecoordinatedifferences = operator.nodecoordinatedifferences
-
-    # compute
-    symbolmatrixnodes = symbolmatrixnodeshelper(
-        elementmatrix,
-        numberrows,
-        numbercolumns,
+    numberrows::Int, numbercolumns::Int = size(operator.elementmatrix)
+    symbolmatrixnodeshelper!(
+        operator.elementmatrix,
         1:numberrows,
         1:numbercolumns,
-        nodecoordinatedifferences,
+        operator.nodecoordinatedifferences,
         θ,
+        operator.nodesscratch,
     )
-    symbolmatrixmodes = rowmodemap * symbolmatrixnodes * columnmodemap
-
-    # return
-    return symbolmatrixmodes
+    return operator.rowmodemap * operator.nodesscratch * operator.columnmodemap
 end
 
 # ------------------------------------------------------------------------------

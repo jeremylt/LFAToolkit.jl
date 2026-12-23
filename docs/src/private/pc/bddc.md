@@ -15,6 +15,11 @@ LFAToolkit.getinteriorinverse
 LFAToolkit.getschur
 LFAToolkit.getmixedmultiplicity
 LFAToolkit.getJDT
+LFAToolkit.getA_ΓI_nodesscratch
+LFAToolkit.getA_II_inv_nodesscratch
+LFAToolkit.getA_rr_inv_nodesscratch
+LFAToolkit.getÂ_Πr_nodesscratch
+LFAToolkit.getŜ_Π_nodesscratch
 LFAToolkit.getprimalrowmodemap
 LFAToolkit.getprimalcolumnmodemap
 LFAToolkit.getsubassembledrowmodemap

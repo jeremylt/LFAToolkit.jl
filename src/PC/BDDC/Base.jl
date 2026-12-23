@@ -46,6 +46,13 @@ mutable struct BDDC <: AbstractPreconditioner
     modepermutation::AbstractArray{Bool,2}
     jacobi::Jacobi
 
+    # scratch
+    A_ΓI_nodesscratch::Matrix{ComplexF64}
+    A_II_inv_nodesscratch::Matrix{ComplexF64}
+    A_rr_inv_nodesscratch::Matrix{ComplexF64}
+    Â_Πr_nodesscratch::Matrix{ComplexF64}
+    Ŝ_Π_nodesscratch::Matrix{ComplexF64}
+
     # inner constructor
     BDDC(operator::Operator, injectiontype::BDDCInjectionType.BDDCInjectType) = (
         # validity check
@@ -918,6 +925,107 @@ function getJDT(bddc::BDDC)
     return getfield(bddc, :JDT)
 end
 
+"""
+```julia
+getA_ΓI_nodesscratch(bddc)
+```
+
+Allocate or retrieve the scratch space for computing A_ΓI symbol matrix for nodes
+
+# Returns:
+
+  - scratch space for computing the A_ΓI symbol matrix for the nodes
+"""
+function getA_ΓI_nodesscratch(bddc::BDDC)
+    # allocate if needed
+    if !isdefined(bddc, :A_ΓI_nodesscratch)
+        numbernodes, _ = size(bddc.operator.columnmodemap)
+        bddc.A_ΓI_nodesscratch = zeros(ComplexF64, numbernodes, numbernodes)
+    end
+
+    # return
+    return getfield(bddc, :A_ΓI_nodesscratch)
+end
+
+"""
+```julia
+getA_II_inv_nodesscratch(bddc)
+```
+
+Allocate or retrieve the scratch space for computing A_II_inv symbol matrix for nodes
+
+# Returns:
+
+  - scratch space for computing the A_II_inv symbol matrix for the nodes
+"""
+function getA_II_inv_nodesscratch(bddc::BDDC)
+    # allocate if needed
+    if !isdefined(bddc, :A_II_inv_nodesscratch)
+        numbernodes, _ = size(bddc.operator.columnmodemap)
+        bddc.A_II_inv_nodesscratch = zeros(ComplexF64, numbernodes, numbernodes)
+    end
+
+    # return
+    return getfield(bddc, :A_II_inv_nodesscratch)
+end
+
+"""
+```julia
+getA_rr_inv_nodesscratch(bddc)
+```
+
+Allocate or retrieve the scratch space for computing A_rr_inv symbol matrix for nodes
+
+# Returns:
+
+  - scratch space for computing the A_rr_inv symbol matrix for the nodes
+"""
+function getA_rr_inv_nodesscratch(bddc::BDDC)
+    if !isdefined(bddc, :A_rr_inv_nodesscratch)
+        n = length(bddc.subassemblednodes)
+        bddc.A_rr_inv_nodesscratch = zeros(ComplexF64, n, n)
+    end
+    return getfield(bddc, :A_rr_inv_nodesscratch)
+end
+
+"""
+```julia
+getÂ_Πr_nodesscratch(bddc)
+```
+
+Allocate or retrieve the scratch space for computing Â_Πr symbol matrix for nodes
+
+# Returns:
+
+  - scratch space for computing the Â_Πr symbol matrix for the nodes
+"""
+function getÂ_Πr_nodesscratch(bddc::BDDC)
+    if !isdefined(bddc, :Â_Πr_nodesscratch)
+        bddc.Â_Πr_nodesscratch =
+            zeros(ComplexF64, length(bddc.primalnodes), length(bddc.subassemblednodes))
+    end
+    return getfield(bddc, :Â_Πr_nodesscratch)
+end
+
+"""
+```julia
+getŜ_Π_nodesscratch(bddc)
+```
+
+Allocate or retrieve the scratch space for computing Ŝ_Π symbol matrix for nodes
+
+# Returns:
+
+  - scratch space for computing the Ŝ_Π symbol matrix for the nodes
+"""
+function getŜ_Π_nodesscratch(bddc::BDDC)
+    if !isdefined(bddc, :Ŝ_Π_nodesscratch)
+        n = length(bddc.primalnodes)
+        bddc.Ŝ_Π_nodesscratch = zeros(ComplexF64, n, n)
+    end
+    return getfield(bddc, :Ŝ_Π_nodesscratch)
+end
+
 # ------------------------------------------------------------------------------
 # data for computing symbols
 # ------------------------------------------------------------------------------
@@ -945,7 +1053,7 @@ function computesymbolsinjection(bddc::BDDC, θ::Array)
     elseif (bddc.injectiontype == BDDCInjectionType.harmonic)
         # Dirichlet BDDC
         # -- validity check
-        dimension = length(θ)
+        dimension::Int = length(θ)
         if dimension != bddc.operator.inputs[1].basis.dimension
             # COV_EXCL_START
             throw(
@@ -958,33 +1066,25 @@ function computesymbolsinjection(bddc::BDDC, θ::Array)
 
         # -- setup
         numberprimalmodes = maximum(size(bddc.primalmodes))
-        numbernodes, _ = size(bddc.operator.columnmodemap)
         numbermixed, _ = size(bddc.mixedcolumnmodemap)
-        numberinteriornodes = maximum(size(bddc.interiornodes))
-        numberinterfacenodes = maximum(size(bddc.interfacenodes))
-        nodecoordinatedifferences = bddc.operator.nodecoordinatedifferences
-        elementmatrix = bddc.operator.elementmatrix
 
-        # -- harmonic operator
-        A_ΓI_nodes = symbolmatrixnodeshelper_permutedboth(
-            elementmatrix,
-            numbernodes,
-            numbernodes,
+        symbolmatrixnodeshelper_permutedboth!(
+            bddc.operator.elementmatrix,
             bddc.interfacenodes,
             bddc.interiornodes,
-            nodecoordinatedifferences,
+            bddc.operator.nodecoordinatedifferences,
             θ,
+            bddc.A_ΓI_nodesscratch,
         )
-        A_II_inv_nodes = symbolmatrixnodeshelper_permutedout(
+        symbolmatrixnodeshelper_permutedout!(
             bddc.interiorinverse,
-            numbernodes,
-            numbernodes,
             bddc.interiornodes,
             bddc.interiornodes,
-            nodecoordinatedifferences,
+            bddc.operator.nodecoordinatedifferences,
             θ,
+            bddc.A_II_inv_nodesscratch,
         )
-        𝓗_T = A_ΓI_nodes * A_II_inv_nodes
+        𝓗_T = bddc.A_ΓI_nodesscratch * bddc.A_II_inv_nodesscratch
         𝓗_T_mixed = spzeros(ComplexF64, numbermixed, numbermixed)
         𝓗_T_mixed[(numberprimalmodes+1):end, (numberprimalmodes+1):end] =
             𝓗_T[bddc.subassemblednodes, bddc.subassemblednodes]
@@ -1044,6 +1144,16 @@ function Base.getproperty(bddc::BDDC, f::Symbol)
         return getmixedcolumnmodemap(bddc)
     elseif f == :modepermutation
         return getmodepermutation(bddc)
+    elseif f == :A_ΓI_nodesscratch
+        return getA_ΓI_nodesscratch(bddc)
+    elseif f == :A_II_inv_nodesscratch
+        return getA_II_inv_nodesscratch(bddc)
+    elseif f == :A_rr_inv_nodesscratch
+        return getA_rr_inv_nodesscratch(bddc)
+    elseif f == :Â_Πr_nodesscratch
+        return getÂ_Πr_nodesscratch(bddc)
+    elseif f == :Ŝ_Π_nodesscratch
+        return getŜ_Π_nodesscratch(bddc)
     else
         return getfield(bddc, f)
     end
@@ -1166,69 +1276,68 @@ function computesymbols(
     end
 
     # setup
-    elementmatrix = bddc.operator.elementmatrix
-    numberprimalnodes = maximum(size(bddc.primalnodes))
-    numberprimalmodes = maximum(size(bddc.primalmodes))
-    numbersubassemblednodes = maximum(size(bddc.subassemblednodes))
+    numberprimalmodes::Int = maximum(size(bddc.primalmodes))
+    numbersubassemblednodes::Int = maximum(size(bddc.subassemblednodes))
     nodecoordinatedifferences = bddc.operator.nodecoordinatedifferences
 
     # subdomain solver
-    A_rr_inv = bddc.subassembledinverse
-    A_rr_inv_nodes = symbolmatrixnodeshelper(
-        A_rr_inv,
-        numbersubassemblednodes,
-        numbersubassemblednodes,
+    symbolmatrixnodeshelper!(
+        bddc.subassembledinverse,
         bddc.subassemblednodes,
         bddc.subassemblednodes,
         nodecoordinatedifferences,
         θ,
+        bddc.A_rr_inv_nodesscratch,
     )
 
     # mixed subassembled primal matrices
-    Â_Πr_nodes = symbolmatrixnodeshelper_permutedin(
-        elementmatrix,
-        numberprimalnodes,
-        numbersubassemblednodes,
+    symbolmatrixnodeshelper_permutedin!(
+        bddc.operator.elementmatrix,
         bddc.primalnodes,
         bddc.subassemblednodes,
         nodecoordinatedifferences,
         θ,
+        bddc.Â_Πr_nodesscratch,
     )
-    Â_Πr_modes = bddc.primalrowmodemap * Â_Πr_nodes
+    Â_Πr_modes = bddc.primalrowmodemap * bddc.Â_Πr_nodesscratch
 
     # Schur complement
-    Ŝ_Π = bddc.schur
-    Ŝ_Π_nodes = symbolmatrixnodeshelper(
-        Ŝ_Π,
-        numberprimalnodes,
-        numberprimalnodes,
+    symbolmatrixnodeshelper!(
+        bddc.schur,
         bddc.primalnodes,
         bddc.primalnodes,
         nodecoordinatedifferences,
         θ,
+        bddc.Ŝ_Π_nodesscratch,
     )
-    Ŝ_Π_inv_modes = (bddc.primalrowmodemap * Ŝ_Π_nodes * bddc.primalcolumnmodemap)^-1
+    Ŝ_Π_inv_modes =
+        (bddc.primalrowmodemap * bddc.Ŝ_Π_nodesscratch * bddc.primalcolumnmodemap)^-1
 
     # subassembled nodes primal modes
-    Ø = zeros((numberprimalmodes, numbersubassemblednodes))
+    Ø = zeros(numberprimalmodes, numbersubassemblednodes)
     K_u_inv = [
         I(numberprimalmodes) Ø
-        -A_rr_inv_nodes*Â_Πr_modes' I(numbersubassemblednodes)
+        -bddc.A_rr_inv_nodesscratch*Â_Πr_modes' I(numbersubassemblednodes)
     ]
     P_inv = [
         Ŝ_Π_inv_modes Ø
-        Ø' A_rr_inv_nodes
+        Ø' bddc.A_rr_inv_nodesscratch
     ]
-    Â_inv_mixed = K_u_inv * P_inv * K_u_inv'
 
     # injection
     R_mixed = computesymbolsinjection(bddc, θ)
     R_T_Â_inv_R_modes =
-        bddc.mixedrowmodemap * R_mixed' * Â_inv_mixed * R_mixed * bddc.mixedcolumnmodemap
+        bddc.mixedrowmodemap *
+        R_mixed' *
+        K_u_inv *
+        P_inv *
+        K_u_inv' *
+        R_mixed *
+        bddc.mixedcolumnmodemap
 
     # return
     A = isnothing(A) ? computesymbols(bddc.operator, θ) : A
-    return I - ω[1] * R_T_Â_inv_R_modes * A
+    return I - ω[1] .* R_T_Â_inv_R_modes * A
 end
 
 # ------------------------------------------------------------------------------

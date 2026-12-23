@@ -22,13 +22,13 @@ This package provides a toolkit for analyzing the performance of preconditioners
 
 To install a development version, run
 
-```
+```console
 $ julia --project -e 'using Pkg; Pkg.build();'
 ```
 
 To install and test, run
 
-```
+```console
 $ julia --project -e 'using Pkg; Pkg.build(); Pkg.test("LFAToolkit")'
 ```
 
@@ -41,13 +41,13 @@ Examples can be found in the ``examples`` directory, with interactive examples i
 Documentation can be found at the url listed above.
 To build the documentation locally, run
 
-```
+```console
 $ julia --project=docs/ -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate(); Pkg.build()'
 ```
 
 followed by
 
-```
+```console
 $ DOCSARGS=local julia --project=docs/ docs/make.jl
 ```
 

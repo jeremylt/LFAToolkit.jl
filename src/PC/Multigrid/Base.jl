@@ -33,6 +33,9 @@ mutable struct Multigrid <: AbstractPreconditioner
     prolongationmatrix::AbstractArray{Float64}
     nodecoordinatedifferences::AbstractArray{Float64}
 
+    # scratch
+    prolongationscratch::SparseMatrixCSC{ComplexF64,Int}
+
     # inner constructor
     Multigrid(
         fineoperator::Operator,
@@ -200,6 +203,54 @@ end
 
 """
 ```julia
+getprolongationscratch(multigrid)
+```
+
+Allocate or retrieve the scratch space for computing prolongation symbol matrix for nodes
+
+# Returns:
+
+  - scratch space for computing the prolongation symbol matrix for the nodes
+
+# Example:
+
+```jldoctest
+# setup
+mesh = Mesh2D(1.0, 1.0);
+ctofbasis = TensorH1LagrangeBasis(2, 3, 1, 2; collocatedquadrature = true);
+
+# operators
+finediffusion = GalleryOperator("diffusion", 3, 3, mesh);
+coarsediffusion = GalleryOperator("diffusion", 2, 3, mesh);
+
+# smoother
+jacobi = Jacobi(finediffusion);
+
+# preconditioner
+multigrid = PMultigrid(finediffusion, coarsediffusion, jacobi, [ctofbasis]);
+
+# allocate scratch space
+scratch = multigrid.prolongationscratch;
+
+# verify
+@assert size(scratch) == size(multigrid.prolongationmatrix)
+
+# output
+
+```
+"""
+function getprolongationscratch(multigrid::Multigrid)
+    # allocate if needed
+    if !isdefined(multigrid, :prolongationscratch)
+        multigrid.prolongationscratch = complex.(sparse(multigrid.prolongationmatrix))
+    end
+
+    # return
+    return getfield(multigrid, :prolongationscratch)
+end
+
+"""
+```julia
 computesymbolsprolongation(multigrid, θ)
 ```
 
@@ -220,19 +271,15 @@ function computesymbolsprolongation(multigrid::Multigrid, θ::Array)
         throw(ArgumentError("Must provide as many values of θ as the mesh has dimensions"))
     end
 
-    # setup
-    rowmodemap = multigrid.fineoperator.rowmodemap
-    columnmodemap = multigrid.coarseoperator.columnmodemap
-    prolongationmatrix = multigrid.prolongationmatrix
-    nodecoordinatedifferences = multigrid.nodecoordinatedifferences
-
-    # compute
-    symbolmatrixnodes =
-        symbolmatrixnodeshelper_sparse(prolongationmatrix, nodecoordinatedifferences, θ)
-    symbolmatrixmodes = rowmodemap * symbolmatrixnodes * columnmodemap
-
-    # return
-    return symbolmatrixmodes
+    symbolmatrixnodeshelper_sparse!(
+        multigrid.prolongationmatrix,
+        multigrid.nodecoordinatedifferences,
+        θ,
+        multigrid.prolongationscratch,
+    )
+    return multigrid.fineoperator.rowmodemap *
+           multigrid.prolongationscratch *
+           multigrid.coarseoperator.columnmodemap
 end
 
 # ------------------------------------------------------------------------------
@@ -252,6 +299,8 @@ function Base.getproperty(multigrid::Multigrid, f::Symbol)
         return multigrid.fineoperator.columnmodemap
     elseif f == :inputcoordinates # Used if nesting multigrid levels 
         return multigrid.fineoperator.inputcoordinates
+    elseif f == :prolongationscratch
+        return getprolongationscratch(multigrid)
     else
         return getfield(multigrid, f)
     end
@@ -353,8 +402,8 @@ function computesymbols(
     end
 
     # compute component symbols
-    A_f = isnothing(A) ? computesymbols(multigrid.fineoperator, θ) : A
-    S_f = computesymbols(multigrid.smoother, p, θ; A = A_f)
+    A_f::Matrix{ComplexF64} = isnothing(A) ? computesymbols(multigrid.fineoperator, θ) : A
+    S_f::Matrix{ComplexF64} = computesymbols(multigrid.smoother, p, θ; A = A_f)
 
     P_ctof = computesymbolsprolongation(multigrid, θ)
     R_ftoc = P_ctof'

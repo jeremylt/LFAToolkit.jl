@@ -9,6 +9,7 @@ LFAToolkit.getcolumnmodemap(::Operator)
 LFAToolkit.getinputcoordinates
 LFAToolkit.getoutputcoordinates
 LFAToolkit.getnodecoordinatedifferences(::Operator)
+LFAToolkit.getnodesscratch
 LFAToolkit.massoperator
 LFAToolkit.diffusionoperator
 LFAToolkit.advectionoperator

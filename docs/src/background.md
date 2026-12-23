@@ -133,7 +133,7 @@ Therefore, the symbol matrix for a PDE with arbitrary dimension, polynomial degr
 ```
 
 where ``\odot`` represents pointwise multiplication of the elements, ``\mathbf{h}`` is the length of the element in each dimension, and ``i, j \in \left\lbrace 0, 1, \dots, n \cdot p^d \right\rbrace``.
-F``Q`` is a ``p - 1 \times p`` matrix that localizes the Fourier modes on the element.
+``Q`` is a ``p - 1 \times p`` matrix that localizes the Fourier modes on the element.
 
 ## Multigrid
 

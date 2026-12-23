@@ -47,7 +47,7 @@ In this context, low frequencies are given by ``\theta \in T^{low} = \left[ - \p
 
 ## High Order Finite Elements
 
-Consider the specific case of a Topelitz operator representing a scalar PDE in 1D with the weak formulation given by [brown2010](@cite),
+Consider the specific case of a Toeplitz operator representing a scalar PDE in 1D with the weak formulation given by [brown2010](@cite),
 
 ```math
 \int_{\Omega} v \cdot f_0 \left( u, \nabla u \right) + \nabla v : f_1 \left( u, \nabla u \right) = \int_{\Omega} f v, \forall v \in V

@@ -1323,16 +1323,21 @@ function computesymbols(
         Ŝ_Π_inv_modes Ø
         Ø' bddc.A_rr_inv_nodesscratch
     ]
-    Â_inv_mixed = K_u_inv * P_inv * K_u_inv'
 
     # injection
     R_mixed = computesymbolsinjection(bddc, θ)
     R_T_Â_inv_R_modes =
-        bddc.mixedrowmodemap * R_mixed' * Â_inv_mixed * R_mixed * bddc.mixedcolumnmodemap
+        bddc.mixedrowmodemap *
+        R_mixed' *
+        K_u_inv *
+        P_inv *
+        K_u_inv' *
+        R_mixed *
+        bddc.mixedcolumnmodemap
 
     # return
     A = isnothing(A) ? computesymbols(bddc.operator, θ) : A
-    return I - ω[1] * R_T_Â_inv_R_modes * A
+    return I - ω[1] .* R_T_Â_inv_R_modes * A
 end
 
 # ------------------------------------------------------------------------------

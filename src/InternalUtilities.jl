@@ -30,7 +30,6 @@ function symbolmatrixnodeshelper!(
     θ::Array{<:Real},
     S::AbstractMatrix{<:Complex},
 )
-    fill!(S, zero(eltype(S)))
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
         indxj = nodesj[j]
@@ -68,7 +67,6 @@ function symbolmatrixnodeshelper_permutedin!(
     θ::Array{<:Real},
     S::AbstractMatrix{<:Complex},
 )
-    fill!(S, zero(eltype(S)))
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
         indxj = nodesj[j]
@@ -107,7 +105,6 @@ function symbolmatrixnodeshelper_permutedout!(
     θ::Array{<:Real},
     S::AbstractMatrix{<:Complex},
 )
-    fill!(S, zero(eltype(S)))
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
         indxj = nodesj[j]
@@ -145,7 +142,6 @@ function symbolmatrixnodeshelper_permutedboth!(
     θ::Array{<:Real},
     S::AbstractMatrix{<:Complex},
 )
-    fill!(S, zero(eltype(S)))
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
         indxj = nodesj[j]

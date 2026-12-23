@@ -226,7 +226,7 @@ function computesymbols(
 
     # return
     A = isnothing(A) ? computesymbols(jacobi.operator, θ) : A
-    return I - ω[1] .* (jacobi.operatordiagonalinverse * A)
+    return I - (ω[1] .* jacobi.operatordiagonalinverse * A)
 end
 
 # ------------------------------------------------------------------------------

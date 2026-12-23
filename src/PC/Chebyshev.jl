@@ -620,7 +620,7 @@ function computesymbols(
         # return
         return E_1
     elseif chebyshev.type == ChebyshevType.fourth
-        argument = Matrix{eltype(D_inv_A)}(I, size(D_inv_A)) .- 2 * D_inv_A / upper
+        argument = Matrix{eltype(D_inv_A)}(I, size(D_inv_A)) .- 2 * D_inv_A ./ upper
         W_0 = Matrix{eltype(D_inv_A)}(I, size(D_inv_A))
         W_1 = 2 .* argument .+ Matrix{eltype(D_inv_A)}(I, size(D_inv_A))
         W_n = similar(W_1)

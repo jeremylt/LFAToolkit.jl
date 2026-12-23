@@ -4,48 +4,45 @@
 
 """
 ```julia
-symbolmatrixnodeshelper(A, m, n, nodesi, nodesj, differences, θ)
+symbolmatrixnodeshelper!(A, nodesi, nodesj, differences, θ, S)
 ```
 
-Compute the symbol matrix for nodes given the differences and Fourier mode frequencies.
+Compute in place the symbol matrix for nodes given the differences and Fourier mode frequencies.
 
 # Arguments:
 
   - `A::Matrix`:                 operator matrix
-  - `m::Int`:                    number of row nodes
-  - `n::Int`:                    number of column nodes
   - `nodesi::Array{Int}`:        row node indices
   - `nodesj::Array{Int}`:        column node indices
   - `differences::Array{Real}`:  differences between node coordinates
   - `θ::Array{Real}`:            Fourier mode frequencies
+  - `S::Matrix{Complex}`:        symbol matrix to be filled in
 
 # Returns:
 
-  - `result::Matrix{ComplexF64}`: symbol matrix for the given nodes
+  - nothing
 """
-function symbolmatrixnodeshelper(
+function symbolmatrixnodeshelper!(
     A::AbstractMatrix{<:Real},
-    m::Int,
-    n::Int,
     nodesi::AbstractArray{<:Integer},
     nodesj::AbstractArray{<:Integer},
     differences::Array{<:Real,3},
     θ::Array{<:Real},
+    S::AbstractMatrix{<:Complex},
 )
-    result::Matrix{ComplexF64} = zeros(ComplexF64, m, n)
-
+    fill!(S, zero(eltype(S)))
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
         indxj = nodesj[j]
-        result[i, j] =
+        S[i, j] =
             A[i, j] * ℯ^(im * sum(θ[k] * differences[indxi, indxj, k] for k = 1:length(θ)))
     end
-    return result
+    return nothing
 end
 
 """
 ```julia
-symbolmatrixnodeshelper_permutedin(A, m, n, nodesi, nodesj, differences, θ)
+symbolmatrixnodeshelper_permutedin!(A, nodesi, nodesj, differences, θ, S)
 ```
 
 Compute the symbol matrix for nodes with permuted input indices given the differences and Fourier mode frequencies.
@@ -53,41 +50,38 @@ Compute the symbol matrix for nodes with permuted input indices given the differ
 # Arguments:
 
   - `A::Matrix`:                 operator matrix
-  - `m::Int`:                    number of row nodes
-  - `n::Int`:                    number of column nodes
   - `nodesi::Array{Int}`:        row node indices
   - `nodesj::Array{Int}`:        column node indices
   - `differences::Array{Real}`:  differences between node coordinates
   - `θ::Array{Real}`:            Fourier mode frequencies
+  - `S::Matrix{Complex}`:        symbol matrix to be filled in
 
 # Returns:
 
-  - `result::Matrix{ComplexF64}`: symbol matrix for the given nodes
+  - nothing
 """
-function symbolmatrixnodeshelper_permutedin(
+function symbolmatrixnodeshelper_permutedin!(
     A::AbstractMatrix{<:Real},
-    m::Int,
-    n::Int,
     nodesi::AbstractArray{<:Integer},
     nodesj::AbstractArray{<:Integer},
     differences::Array{<:Real,3},
     θ::Array{<:Real},
+    S::AbstractMatrix{<:Complex},
 )
-    result::Matrix{ComplexF64} = zeros(ComplexF64, m, n)
-
+    fill!(S, zero(eltype(S)))
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
         indxj = nodesj[j]
-        result[i, j] =
+        S[i, j] =
             A[indxi, indxj] *
             ℯ^(im * sum(θ[k] * differences[indxi, indxj, k] for k = 1:length(θ)))
     end
-    return result
+    return nothing
 end
 
 """
 ```julia
-symbolmatrixnodeshelper_permutedout(A, m, n, nodesi, nodesj, differences, θ)
+symbolmatrixnodeshelper_permutedout!(A, nodesi, nodesj, differences, θ, S)
 ```
 
 Compute the symbol matrix for nodes with permuted output indices given the differences and Fourier mode frequencies.
@@ -95,40 +89,37 @@ Compute the symbol matrix for nodes with permuted output indices given the diffe
 # Arguments:
 
   - `A::Matrix`:                 operator matrix
-  - `m::Int`:                    number of row nodes
-  - `n::Int`:                    number of column nodes
   - `nodesi::Array{Int}`:        row node indices
   - `nodesj::Array{Int}`:        column node indices
   - `differences::Array{Real}`:  differences between node coordinates
   - `θ::Array{Real}`:            Fourier mode frequencies
+  - `S::Matrix{Complex}`:        symbol matrix to be filled in
 
 # Returns:
 
-  - `result::Matrix{ComplexF64}`: symbol matrix for the given nodes
+  - nothing
 """
-function symbolmatrixnodeshelper_permutedout(
+function symbolmatrixnodeshelper_permutedout!(
     A::AbstractMatrix{<:Real},
-    m::Int,
-    n::Int,
     nodesi::AbstractArray{<:Integer},
     nodesj::AbstractArray{<:Integer},
     differences::Array{<:Real,3},
     θ::Array{<:Real},
+    S::AbstractMatrix{<:Complex},
 )
-    result::Matrix{ComplexF64} = zeros(ComplexF64, m, n)
-
+    fill!(S, zero(eltype(S)))
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
         indxj = nodesj[j]
-        result[indxi, indxj] =
+        S[indxi, indxj] =
             A[i, j] * ℯ^(im * sum(θ[k] * differences[indxi, indxj, k] for k = 1:length(θ)))
     end
-    return result
+    return nothing
 end
 
 """
 ```julia
-symbolmatrixnodeshelper_permutedboth(A, m, n, nodesi, nodesj, differences, θ)
+symbolmatrixnodeshelper_permutedboth!(A, nodesi, nodesj, differences, θ, S)
 ```
 
 Compute the symbol matrix for nodes with permuted input and output indices given the differences and Fourier mode frequencies.
@@ -136,66 +127,65 @@ Compute the symbol matrix for nodes with permuted input and output indices given
 # Arguments:
 
   - `A::Matrix`:                 operator matrix
-  - `m::Int`:                    number of row nodes
-  - `n::Int`:                    number of column nodes
   - `nodesi::Array{Int}`:        row node indices
   - `nodesj::Array{Int}`:        column node indices
   - `differences::Array{Real}`:  differences between node coordinates
   - `θ::Array{Real}`:            Fourier mode frequencies
+  - `S::Matrix{Complex}`:        symbol matrix to be filled in
 
 # Returns:
 
-  - `result::Matrix{ComplexF64}`: symbol matrix for the given nodes
+  - nothing
 """
-function symbolmatrixnodeshelper_permutedboth(
+function symbolmatrixnodeshelper_permutedboth!(
     A::AbstractMatrix{<:Real},
-    m::Int,
-    n::Int,
     nodesi::AbstractArray{<:Integer},
     nodesj::AbstractArray{<:Integer},
     differences::Array{<:Real,3},
     θ::Array{<:Real},
+    S::AbstractMatrix{<:Complex},
 )
-    result::Matrix{ComplexF64} = zeros(ComplexF64, m, n)
-
+    fill!(S, zero(eltype(S)))
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
         indxj = nodesj[j]
-        result[indxi, indxj] =
+        S[indxi, indxj] =
             A[indxi, indxj] *
             ℯ^(im * sum(θ[k] * differences[indxi, indxj, k] for k = 1:length(θ)))
     end
-    return result
+    return nothing
 end
 
 """
 ```julia
-symbolmatrixnodeshelper_sparse(A, differences, θ)
+symbolmatrixnodeshelper_sparse!(A, differences, θ, S)
 ```
 
-Compute a sparse symbol matrix for nodes given the differences and Fourier mode frequencies.
+Compute in place a sparse symbol matrix for nodes given the differences and Fourier mode frequencies.
 
 # Arguments:
 
   - `A::AbstractMatrix`:                 operator matrix
   - `differences::AbstractArray{Real}`:  differences between node coordinates
   - `θ::AbstractVector{Real}`:           Fourier mode frequencies
+  - `S::SparseMatrixCSC{ComplexF64}`:    symbol matrix to be filled in
 
 # Returns:
 
-  - `result::SparseMatrixCSC{ComplexF64}`: symbol matrix for the given nodes
+  - nothing
 """
-function symbolmatrixnodeshelper_sparse(
+function symbolmatrixnodeshelper_sparse!(
     A::SparseMatrixCSC{Float64},
     differences::Array{<:Real,3},
     θ::Array{<:Real},
+    S::SparseMatrixCSC{ComplexF64,Int},
 )
     dimension::Int = length(θ)
-    result::SparseMatrixCSC{ComplexF64,Int} = complex.(A)
-    rowindices::Vector{Int} = rowvals(result)
-    values::Vector{ComplexF64} = nonzeros(result)
+    copyto!(S, A)
+    rowindices = rowvals(S)
+    values = nonzeros(S)
 
-    for j = 1:size(A, 2), index in nzrange(result, j)
+    for j = 1:size(A, 2), index in nzrange(S, j)
         i = rowindices[index]
         if !iszero(values[index])
             values[index] =
@@ -203,14 +193,16 @@ function symbolmatrixnodeshelper_sparse(
                 ℯ^(im * sum(θ[k] * differences[i, j, k] for k = 1:dimension))
         end
     end
-    dropzeros!(result)
-    return result
+    dropzeros!(S)
+    return nothing
 end
 
-function symbolmatrixnodeshelper_sparse(
+function symbolmatrixnodeshelper_sparse!(
     A::Matrix{Float64},
     differences::Array{<:Real,3},
     θ::Array{<:Real},
+    S::SparseMatrixCSC{ComplexF64,Int},
 )
-    return symbolmatrixnodeshelper_sparse(sparse(A), differences, θ)
+    symbolmatrixnodeshelper_sparse!(sparse(A), differences, θ, S)
+    return nothing
 end

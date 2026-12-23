@@ -96,6 +96,9 @@ mutable struct Operator
     outputcoordinates::AbstractArray{Float64}
     nodecoordinatedifferences::AbstractArray{Float64}
 
+    # scratch
+    nodesscratch::Matrix{ComplexF64}
+
     # inner constructor
     Operator(
         weakform::Function,
@@ -833,6 +836,45 @@ function getnodecoordinatedifferences(operator::Operator)
     return getfield(operator, :nodecoordinatedifferences)
 end
 
+"""
+```julia
+getnodesscratch(operator)
+```
+
+Allocate or retrieve the scratch space for computing symbol matrix for nodes
+
+# Returns:
+
+  - scratch space for computing the symbol matrix for the nodes
+
+# Example:
+
+```jldoctest
+# setup
+mesh = Mesh1D(1.0);
+mass = GalleryOperator("mass", 4, 4, mesh);
+
+# allocate scratch space
+scratch = mass.nodesscratch;
+
+# verify
+@assert scratch ≈ zeros(ComplexF64, 4, 4)
+
+# output
+
+```
+"""
+function getnodesscratch(operator::Operator)
+    # allocate if needed
+    if !isdefined(operator, :nodesscratch)
+        numberrows, numbercolumns = size(operator.elementmatrix)
+        operator.nodesscratch = zeros(ComplexF64, numberrows, numbercolumns)
+    end
+
+    # return
+    return getfield(operator, :nodesscratch)
+end
+
 # ------------------------------------------------------------------------------
 # get/set property
 # ------------------------------------------------------------------------------
@@ -856,6 +898,8 @@ function Base.getproperty(operator::Operator, f::Symbol)
         return getoutputcoordinates(operator)
     elseif f == :nodecoordinatedifferences
         return getnodecoordinatedifferences(operator)
+    elseif f == :nodesscratch
+        return getnodesscratch(operator)
     else
         return getfield(operator, f)
     end
@@ -934,27 +978,16 @@ function computesymbols(operator::Operator, θ::Array{<:Real})
         throw(ArgumentError("Must provide as many values of θ as the mesh has dimensions")) # COV_EXCL_LINE
     end
 
-    # setup
-    rowmodemap = operator.rowmodemap
-    columnmodemap = operator.columnmodemap
-    elementmatrix = operator.elementmatrix
-    numberrows::Int, numbercolumns::Int = size(elementmatrix)
-    nodecoordinatedifferences = operator.nodecoordinatedifferences
-
-    # compute
-    symbolmatrixnodes::Matrix{ComplexF64} = symbolmatrixnodeshelper(
-        elementmatrix,
-        numberrows,
-        numbercolumns,
+    numberrows::Int, numbercolumns::Int = size(operator.elementmatrix)
+    symbolmatrixnodeshelper!(
+        operator.elementmatrix,
         1:numberrows,
         1:numbercolumns,
-        nodecoordinatedifferences,
+        operator.nodecoordinatedifferences,
         θ,
+        operator.nodesscratch,
     )
-    symbolmatrixmodes::Matrix{ComplexF64} = rowmodemap * symbolmatrixnodes * columnmodemap
-
-    # return
-    return symbolmatrixmodes
+    return operator.rowmodemap * operator.nodesscratch * operator.columnmodemap
 end
 
 # ------------------------------------------------------------------------------

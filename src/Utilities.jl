@@ -116,13 +116,14 @@ function computesymbolsoverrange(
     eigenvalues::Matrix{ComplexF64} = zeros(ComplexF64, numbersteps, numbermodes)
     eigenvectors::Array{ComplexF64,3} =
         zeros(ComplexF64, numbersteps, numbermodes, numbermodes)
-    rangeiterator = []
-    if dimension == 1
-        rangeiterator = θ_range1d
+    rangeiterator = if dimension == 1
+        θ_range1d
     elseif dimension == 2
-        rangeiterator = Iterators.product(θ_range1d, θ_range1d)
+        Iterators.product(θ_range1d, θ_range1d)
     elseif dimension == 3
-        rangeiterator = Iterators.product(θ_range1d, θ_range1d, θ_range1d)
+        Iterators.product(θ_range1d, θ_range1d, θ_range1d)
+    else
+        throw(ArgumentError("Dimension must be 1, 2, or 3")) # COV_EXCL_LINE
     end
 
     # compute
@@ -237,13 +238,14 @@ function computesymbolsoverrange(
     eigenvalues::Matrix{ComplexF64} = zeros(ComplexF64, numbersteps, numbermodes)
     eigenvectors::Array{ComplexF64,3} =
         zeros(ComplexF64, numbersteps, numbermodes, numbermodes)
-    rangeiterator = []
-    if dimension == 1
-        rangeiterator = θ_range1d
+    rangeiterator = if dimension == 1
+        θ_range1d
     elseif dimension == 2
-        rangeiterator = Iterators.product(θ_range1d, θ_range1d)
+        Iterators.product(θ_range1d, θ_range1d)
     elseif dimension == 3
-        rangeiterator = Iterators.product(θ_range1d, θ_range1d, θ_range1d)
+        Iterators.product(θ_range1d, θ_range1d, θ_range1d)
+    else
+        throw(ArgumentError("Dimension must be 1, 2, or 3")) # COV_EXCL_LINE
     end
 
     # compute
@@ -365,18 +367,22 @@ function computesymbolsoverrange(
     eigenvalues::Matrix{ComplexF64} = zeros(ComplexF64, numbersteps, numbermodes)
     eigenvectors::Array{ComplexF64,3} =
         zeros(ComplexF64, numbersteps, numbermodes, numbermodes)
-    rangeiterator = []
-    if dimension == 1
-        rangeiterator = θ_range1d
+    rangeiterator = if dimension == 1
+        θ_range1d
     elseif dimension == 2
-        rangeiterator = Iterators.product(θ_range1d, θ_range1d)
+        Iterators.product(θ_range1d, θ_range1d)
     elseif dimension == 3
-        rangeiterator = Iterators.product(θ_range1d, θ_range1d, θ_range1d)
+        Iterators.product(θ_range1d, θ_range1d, θ_range1d)
+    else
+        throw(ArgumentError("Dimension must be 1, 2, or 3")) # COV_EXCL_LINE
     end
 
     # compute
     for (step, θ) in enumerate(rangeiterator)
-        θ = [abs(θ_i) > 1000 * eps() ? θ_i : 1000 * eps() for θ_i in θ]
+        θ = collect(θ)
+        for i = 1:dimension
+            θ[i] = abs(θ[i]) > 1000 * eps() ? θ[i] : 1000 * eps()
+        end
         A = computesymbols(multigrid, p, v, θ)
         if !isnothing(mass)
             A = computesymbols(mass, θ) \ A

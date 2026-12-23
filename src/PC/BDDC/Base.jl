@@ -309,7 +309,7 @@ function getprimalmodes(bddc::BDDC)
         primalmodes::Array{Int,1} = []
         numberprimalnodes = maximum(size(bddc.primalnodes))
         numbermodes, _ = size(bddc.operator.rowmodemap)
-        modemap = bddc.operator.rowmodemap[:, bddc.primalnodes] * ones(numberprimalnodes)
+        modemap = vec(sum(@view(bddc.operator.rowmodemap[:, bddc.primalnodes]), dims = 2))
         for i = 1:numbermodes
             if modemap[i] > 0.0
                 push!(primalmodes, i)
@@ -406,7 +406,7 @@ function getinterfacemodes(bddc::BDDC)
         numberinterfacenodes = maximum(size(bddc.interfacenodes))
         numbermodes, _ = size(bddc.operator.rowmodemap)
         modemap =
-            bddc.operator.rowmodemap[:, bddc.interfacenodes] * ones(numberinterfacenodes)
+            vec(sum(@view(bddc.operator.rowmodemap[:, bddc.interfacenodes]), dims = 2))
         for i = 1:numbermodes
             if modemap[i] > 0.0
                 push!(interfacemodes, i)

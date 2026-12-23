@@ -182,24 +182,23 @@ function geteigenvalueestimates(chebyshev::Chebyshev)
         if dimension == 1
             for θ_x in θ_range
                 A = computesymbols(chebyshev.operator, [θ_x])
-                eigenvalues::Vector{Float64} =
-                    abs.(eigvals(chebyshev.operatordiagonalinverse * A))
-                λ_min = minimum([λ_min, eigenvalues...])
-                λ_max = maximum([λ_max, eigenvalues...])
+                eigenvalues = eigvals(chebyshev.operatordiagonalinverse * A)
+                λ_min = min(λ_min, minimum(abs, eigenvalues))
+                λ_max = max(λ_max, maximum(abs, eigenvalues))
             end
         elseif dimension == 2
             for θ_x in θ_range, θ_y in θ_range
                 A = computesymbols(chebyshev.operator, [θ_x, θ_y])
-                eigenvalues = abs.(eigvals(chebyshev.operatordiagonalinverse * A))
-                λ_min = minimum([λ_min, eigenvalues...])
-                λ_max = maximum([λ_max, eigenvalues...])
+                eigenvalues = eigvals(chebyshev.operatordiagonalinverse * A)
+                λ_min = min(λ_min, minimum(abs, eigenvalues))
+                λ_max = max(λ_max, maximum(abs, eigenvalues))
             end
         elseif dimension == 3
             for θ_x in θ_range, θ_y in θ_range, θ_z in θ_range
                 A = computesymbols(chebyshev.operator, [θ_x, θ_y, θ_z])
-                eigenvalues = abs.(eigvals(chebyshev.operatordiagonalinverse * A))
-                λ_min = minimum([λ_min, eigenvalues...])
-                λ_max = maximum([λ_max, eigenvalues...])
+                eigenvalues = eigvals(chebyshev.operatordiagonalinverse * A)
+                λ_min = min(λ_min, minimum(abs, eigenvalues))
+                λ_max = max(λ_max, maximum(abs, eigenvalues))
             end
         end
 

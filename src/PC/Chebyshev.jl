@@ -131,7 +131,7 @@ function getoperatordiagonalinverse(chebyshev::Chebyshev)
     # assemble if needed
     if !isdefined(chebyshev, :operatordiagonalinverse)
         # retrieve diagonal and invert
-        diagonalinverse = chebyshev.operator.diagonal^-1
+        diagonalinverse = Diagonal(chebyshev.operator.diagonal^-1)
 
         # store
         chebyshev.operatordiagonalinverse = diagonalinverse
@@ -172,17 +172,18 @@ chebyshev = Chebyshev(diffusion);
 function geteigenvalueestimates(chebyshev::Chebyshev)
     # assemble if needed
     if !isdefined(chebyshev, :eigenvalueestimates)
-        dimension = chebyshev.operator.dimension
-        λ_min = 1
-        λ_max = 0
-        θ_step = 2π / 4
+        dimension::Int = chebyshev.operator.dimension
+        λ_min::Float64 = 1
+        λ_max::Float64 = 0
+        θ_step::Float64 = 2π / 4
         θ_range = (-π/2):θ_step:(3π/2-θ_step)
 
         # compute eigenvalues
         if dimension == 1
             for θ_x in θ_range
                 A = computesymbols(chebyshev.operator, [θ_x])
-                eigenvalues = abs.(eigvals(chebyshev.operatordiagonalinverse * A))
+                eigenvalues::Vector{Float64} =
+                    abs.(eigvals(chebyshev.operatordiagonalinverse * A))
                 λ_min = minimum([λ_min, eigenvalues...])
                 λ_max = maximum([λ_max, eigenvalues...])
             end

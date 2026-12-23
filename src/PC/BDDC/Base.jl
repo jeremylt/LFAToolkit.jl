@@ -945,7 +945,7 @@ function computesymbolsinjection(bddc::BDDC, θ::Array)
     elseif (bddc.injectiontype == BDDCInjectionType.harmonic)
         # Dirichlet BDDC
         # -- validity check
-        dimension = length(θ)
+        dimension::Int = length(θ)
         if dimension != bddc.operator.inputs[1].basis.dimension
             # COV_EXCL_START
             throw(
@@ -1167,14 +1167,14 @@ function computesymbols(
 
     # setup
     elementmatrix = bddc.operator.elementmatrix
-    numberprimalnodes = maximum(size(bddc.primalnodes))
-    numberprimalmodes = maximum(size(bddc.primalmodes))
-    numbersubassemblednodes = maximum(size(bddc.subassemblednodes))
+    numberprimalnodes::Int = maximum(size(bddc.primalnodes))
+    numberprimalmodes::Int = maximum(size(bddc.primalmodes))
+    numbersubassemblednodes::Int = maximum(size(bddc.subassemblednodes))
     nodecoordinatedifferences = bddc.operator.nodecoordinatedifferences
 
     # subdomain solver
     A_rr_inv = bddc.subassembledinverse
-    A_rr_inv_nodes = symbolmatrixnodeshelper(
+    A_rr_inv_nodes::Matrix{ComplexF64} = symbolmatrixnodeshelper(
         A_rr_inv,
         numbersubassemblednodes,
         numbersubassemblednodes,
@@ -1185,7 +1185,7 @@ function computesymbols(
     )
 
     # mixed subassembled primal matrices
-    Â_Πr_nodes = symbolmatrixnodeshelper_permutedin(
+    Â_Πr_nodes::Matrix{ComplexF64} = symbolmatrixnodeshelper_permutedin(
         elementmatrix,
         numberprimalnodes,
         numbersubassemblednodes,
@@ -1198,7 +1198,7 @@ function computesymbols(
 
     # Schur complement
     Ŝ_Π = bddc.schur
-    Ŝ_Π_nodes = symbolmatrixnodeshelper(
+    Ŝ_Π_nodes::Matrix{ComplexF64} = symbolmatrixnodeshelper(
         Ŝ_Π,
         numberprimalnodes,
         numberprimalnodes,

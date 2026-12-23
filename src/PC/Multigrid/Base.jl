@@ -353,8 +353,8 @@ function computesymbols(
     end
 
     # compute component symbols
-    A_f = isnothing(A) ? computesymbols(multigrid.fineoperator, θ) : A
-    S_f = computesymbols(multigrid.smoother, p, θ; A = A_f)
+    A_f::Matrix{ComplexF64} = isnothing(A) ? computesymbols(multigrid.fineoperator, θ) : A
+    S_f::Matrix{ComplexF64} = computesymbols(multigrid.smoother, p, θ; A = A_f)
 
     P_ctof = computesymbolsprolongation(multigrid, θ)
     R_ftoc = P_ctof'

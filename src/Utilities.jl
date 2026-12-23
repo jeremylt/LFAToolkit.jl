@@ -105,16 +105,17 @@ function computesymbolsoverrange(
     θ_band::Real = 2π,
 )
     # setup range
-    dimension = operator.dimension
-    numbersteps = numbersteps1d^dimension
+    dimension::Int = operator.dimension
+    numbersteps::Int = numbersteps1d^dimension
     θ_max = θ_min + θ_band
-    θ_range1d = LinRange(θ_min, θ_max, numbersteps1d)
-    θ_range = zeros(numbersteps, dimension)
+    θ_range1d::LinRange = LinRange(θ_min, θ_max, numbersteps1d)
+    θ_range::Matrix{Float64} = zeros(numbersteps, dimension)
 
     # setup
-    numbermodes = size(operator.rowmodemap)[1]
-    eigenvalues = zeros(ComplexF64, numbersteps, numbermodes)
-    eigenvectors = zeros(ComplexF64, numbersteps, numbermodes, numbermodes)
+    numbermodes::Int = size(operator.rowmodemap)[1]
+    eigenvalues::Matrix{ComplexF64} = zeros(ComplexF64, numbersteps, numbermodes)
+    eigenvectors::Array{ComplexF64,3} =
+        zeros(ComplexF64, numbersteps, numbermodes, numbermodes)
     rangeiterator = []
     if dimension == 1
         rangeiterator = θ_range1d
@@ -225,16 +226,17 @@ function computesymbolsoverrange(
     θ_band::Real = 2π,
 )
     # setup range
-    dimension = preconditioner.operator.dimension
-    numbersteps = numbersteps1d^dimension
+    dimension::Int = preconditioner.operator.dimension
+    numbersteps::Int = numbersteps1d^dimension
     θ_max = θ_min + θ_band
-    θ_range1d = LinRange(θ_min, θ_max, numbersteps1d)
-    θ_range = zeros(numbersteps, dimension)
+    θ_range1d::LinRange = LinRange(θ_min, θ_max, numbersteps1d)
+    θ_range::Matrix{Float64} = zeros(numbersteps, dimension)
 
     # setup
-    numbermodes = size(preconditioner.operator.rowmodemap)[1]
-    eigenvalues = zeros(ComplexF64, numbersteps, numbermodes)
-    eigenvectors = zeros(ComplexF64, numbersteps, numbermodes, numbermodes)
+    numbermodes::Int = size(preconditioner.operator.rowmodemap)[1]
+    eigenvalues::Matrix{ComplexF64} = zeros(ComplexF64, numbersteps, numbermodes)
+    eigenvectors::Array{ComplexF64,3} =
+        zeros(ComplexF64, numbersteps, numbermodes, numbermodes)
     rangeiterator = []
     if dimension == 1
         rangeiterator = θ_range1d
@@ -352,16 +354,17 @@ function computesymbolsoverrange(
     θ_band::Real = 2π,
 )
     # setup range
-    dimension = multigrid.fineoperator.dimension
-    numbersteps = numbersteps1d^dimension
+    dimension::Int = multigrid.fineoperator.dimension
+    numbersteps::Int = numbersteps1d^dimension
     θ_max = θ_min + θ_band
-    θ_range1d = LinRange(θ_min, θ_max, numbersteps1d)
-    θ_range = zeros(numbersteps, dimension)
+    θ_range1d::LinRange = LinRange(θ_min, θ_max, numbersteps1d)
+    θ_range::Matrix{Float64} = zeros(numbersteps, dimension)
 
     # setup
-    numbermodes = size(multigrid.fineoperator.rowmodemap)[1]
-    eigenvalues = zeros(ComplexF64, numbersteps, numbermodes)
-    eigenvectors = zeros(ComplexF64, numbersteps, numbermodes, numbermodes)
+    numbermodes::Int = size(multigrid.fineoperator.rowmodemap)[1]
+    eigenvalues::Matrix{ComplexF64} = zeros(ComplexF64, numbersteps, numbermodes)
+    eigenvectors::Array{ComplexF64,3} =
+        zeros(ComplexF64, numbersteps, numbermodes, numbermodes)
     rangeiterator = []
     if dimension == 1
         rangeiterator = θ_range1d

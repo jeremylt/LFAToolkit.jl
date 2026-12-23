@@ -43,7 +43,7 @@ truegonrange = [
 ```
 """
 function sausage_transformation(d::Int)
-    c = zeros(d + 1)
+    c::Vector{Float64} = zeros(d + 1)
     c[2:2:end] = [1, cumprod(1:2:(d-2)) ./ cumprod(2:2:(d-1))...] ./ (1:2:d)
     c /= sum(c)
     gp = Polynomial(c)
@@ -258,8 +258,8 @@ function buildinterpolationandgradient(
     quadraturepoints1d::AbstractArray{Float64},
 )
     # check inputs
-    numbernodes1d = length(nodes1d)
-    numberquadratuepoints1d = length(quadraturepoints1d)
+    numbernodes1d::Int = length(nodes1d)
+    numberquadratuepoints1d::Int = length(quadraturepoints1d)
     if numbernodes1d < 2
         # COV_EXCL_START
         throw(
@@ -283,8 +283,9 @@ function buildinterpolationandgradient(
 
     # build interpolation, gradient matrices
     # Fornberg, 1998
-    interpolation1d = zeros(Float64, numberquadratuepoints1d, numbernodes1d)
-    gradient1d = zeros(Float64, numberquadratuepoints1d, numbernodes1d)
+    interpolation1d::Matrix{Float64} =
+        zeros(Float64, numberquadratuepoints1d, numbernodes1d)
+    gradient1d::Matrix{Float64} = zeros(Float64, numberquadratuepoints1d, numbernodes1d)
     for i = 1:numberquadratuepoints1d
         c1 = 1.0
         c3 = nodes1d[1] - quadraturepoints1d[i]

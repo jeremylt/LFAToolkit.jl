@@ -103,8 +103,8 @@ mutable struct Operator
         inputs::AbstractArray{OperatorField},
         outputs::AbstractArray{OperatorField},
     ) = (
-        dimension = 0;
-        numberquadraturepoints = 0;
+        dimension::Int = 0;
+        numberquadraturepoints::Int = 0;
 
         # check inputs valididy
         if length(inputs) < 1
@@ -929,7 +929,7 @@ end
 """
 function computesymbols(operator::Operator, θ::Array{<:Real})
     # validity check
-    dimension = length(θ)
+    dimension::Int = length(θ)
     if dimension != operator.inputs[1].basis.dimension
         throw(ArgumentError("Must provide as many values of θ as the mesh has dimensions")) # COV_EXCL_LINE
     end
@@ -938,11 +938,11 @@ function computesymbols(operator::Operator, θ::Array{<:Real})
     rowmodemap = operator.rowmodemap
     columnmodemap = operator.columnmodemap
     elementmatrix = operator.elementmatrix
-    numberrows, numbercolumns = size(elementmatrix)
+    numberrows::Int, numbercolumns::Int = size(elementmatrix)
     nodecoordinatedifferences = operator.nodecoordinatedifferences
 
     # compute
-    symbolmatrixnodes = symbolmatrixnodeshelper(
+    symbolmatrixnodes::Matrix{ComplexF64} = symbolmatrixnodeshelper(
         elementmatrix,
         numberrows,
         numbercolumns,
@@ -951,7 +951,7 @@ function computesymbols(operator::Operator, θ::Array{<:Real})
         nodecoordinatedifferences,
         θ,
     )
-    symbolmatrixmodes = rowmodemap * symbolmatrixnodes * columnmodemap
+    symbolmatrixmodes::Matrix{ComplexF64} = rowmodemap * symbolmatrixnodes * columnmodemap
 
     # return
     return symbolmatrixmodes

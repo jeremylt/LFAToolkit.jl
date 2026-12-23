@@ -36,7 +36,7 @@ Compute the symbol matrix for nodes given the differences and Fourier mode frequ
   - `result::Matrix{ComplexF64}`: symbol matrix for the given nodes
 """
 function symbolmatrixnodeshelper(A, m, n, nodesi, nodesj, differences, θ)
-    result = zeros(ComplexF64, m, n)
+    result::Matrix{ComplexF64} = zeros(ComplexF64, m, n)
 
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
@@ -65,10 +65,10 @@ Compute a sparse symbol matrix for nodes given the differences and Fourier mode 
   - `result::SparseMatrixCSC{ComplexF64}`: symbol matrix for the given nodes
 """
 function symbolmatrixnodeshelper_sparse(A::SparseMatrixCSC{Float64}, differences, θ)
-    dimension = length(θ)
-    result = complex.(A)
-    rowindices = rowvals(result)
-    values = nonzeros(result)
+    dimension::Int = length(θ)
+    result::SparseMatrixCSC{ComplexF64,Int} = complex.(A)
+    rowindices::Vector{Int} = rowvals(result)
+    values::Vector{ComplexF64} = nonzeros(result)
 
     for j = 1:size(A, 2), index in nzrange(result, j)
         i = rowindices[index]
@@ -108,7 +108,7 @@ Compute the symbol matrix for nodes with permuted input indices given the differ
   - `result::Matrix{ComplexF64}`: symbol matrix for the given nodes
 """
 function symbolmatrixnodeshelper_permutedin(A, m, n, nodesi, nodesj, differences, θ)
-    result = zeros(ComplexF64, m, n)
+    result::Matrix{ComplexF64} = zeros(ComplexF64, m, n)
 
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
@@ -142,7 +142,7 @@ Compute the symbol matrix for nodes with permuted output indices given the diffe
   - `result::Matrix{ComplexF64}`: symbol matrix for the given nodes
 """
 function symbolmatrixnodeshelper_permutedout(A, m, n, nodesi, nodesj, differences, θ)
-    result = zeros(ComplexF64, m, n)
+    result::Matrix{ComplexF64} = zeros(ComplexF64, m, n)
 
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]
@@ -175,7 +175,7 @@ Compute the symbol matrix for nodes with permuted input and output indices given
   - `result::Matrix{ComplexF64}`: symbol matrix for the given nodes
 """
 function symbolmatrixnodeshelper_permutedboth(A, m, n, nodesi, nodesj, differences, θ)
-    result = zeros(ComplexF64, m, n)
+    result::Matrix{ComplexF64} = zeros(ComplexF64, m, n)
 
     for i = 1:length(nodesi), j = 1:length(nodesj)
         indxi = nodesi[i]

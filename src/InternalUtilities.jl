@@ -176,7 +176,6 @@ function symbolmatrixnodeshelper_sparse!(
     θ::Array{<:Real},
     S::SparseMatrixCSC{ComplexF64,Int},
 )
-    dimension::Int = length(θ)
     copyto!(S, A)
     rowindices = rowvals(S)
     values = nonzeros(S)
@@ -186,7 +185,7 @@ function symbolmatrixnodeshelper_sparse!(
         if !iszero(values[index])
             values[index] =
                 values[index] *
-                ℯ^(im * sum(θ[k] * differences[i, j, k] for k = 1:dimension))
+                ℯ^(im * sum(θ[k] * differences[i, j, k] for k = 1:length(θ)))
         end
     end
     dropzeros!(S)
